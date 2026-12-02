@@ -1,6 +1,6 @@
 # موسوعة سيبويه للعربية الفصحى — The Sibawayh Encyclopedia of Classical Arabic
 
-https://github.com/user-attachments/assets/2b605056-574d-4312-bd6c-7a9038911d0b
+https://github.com/user-attachments/assets/e2896259-c04b-44d1-b723-d7e3253eb9dc
 
 A desktop app for Windows, macOS and Linux that takes you straight to a word's meaning in the classical Arabic
 lexicons, instead of learning each book's order and reading its pages whole.
