@@ -1,0 +1,13 @@
+data/*
+!data/SOURCE.md
+target/
+node_modules/
+dist/
+src-tauri/gen/
+user.db
+
+# UI reference images, kept locally
+design/
+
+# the build notes: private
+notes/

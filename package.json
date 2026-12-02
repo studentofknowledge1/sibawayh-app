@@ -1,0 +1,35 @@
+{
+  "license": "GPL-3.0-or-later",
+  "name": "sibawayh-app",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "svelte-check --fail-on-warnings && vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --fail-on-warnings",
+    "test": "vitest run",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.0",
+    "@fontsource/harmattan": "^5.3.0",
+    "@fontsource/lateef": "^5.3.0",
+    "@fontsource/scheherazade-new": "^5.3.0",
+    "@tauri-apps/api": "^2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "@tauri-apps/cli": "^2",
+    "svelte": "^5.59.1",
+    "svelte-check": "^4.7.8",
+    "typescript": "^5.6",
+    "vite": "^6",
+    "vitest": "^4.1.12"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true
+  }
+}

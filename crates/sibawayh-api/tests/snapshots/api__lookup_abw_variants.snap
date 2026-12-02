@@ -1,0 +1,186 @@
+---
+source: crates/sibawayh-api/tests/api.rs
+expression: variants
+---
+[
+  {
+    "books": [
+      "misbah"
+    ],
+    "entries": [
+      {
+        "book": {
+          "author": "الفيومي",
+          "name": "misbah",
+          "title": "المصباح المنير في غريب الشرح الكبير"
+        },
+        "heading": "(ء ب و) :",
+        "last_page": 3757799,
+        "page": "2",
+        "page_id": 3757799,
+        "volume": "1"
+      }
+    ],
+    "sources": [
+      {
+        "author": "الفيومي",
+        "name": "misbah",
+        "title": "المصباح المنير في غريب الشرح الكبير"
+      }
+    ],
+    "spelling": "ءبو"
+  },
+  {
+    "books": [
+      "bihar",
+      "jamhara",
+      "majmu",
+      "mufradat",
+      "mukhtar",
+      "sihah",
+      "tahdhib",
+      "tajdid"
+    ],
+    "entries": [
+      {
+        "book": {
+          "author": "ابن دريد",
+          "name": "jamhara",
+          "title": "جمهرة اللغة"
+        },
+        "heading": "أَبَا",
+        "last_page": 2328062,
+        "page": "229",
+        "page_id": 2328062,
+        "volume": "1"
+      },
+      {
+        "book": {
+          "author": "الأزهري",
+          "name": "tahdhib",
+          "title": "تهذيب اللغة"
+        },
+        "heading": "أَبَا",
+        "last_page": 2327808,
+        "page": "431",
+        "page_id": 2327806,
+        "volume": "15"
+      },
+      {
+        "book": {
+          "author": "أبو نصر الجوهري",
+          "name": "sihah",
+          "title": "الصحاح تاج اللغة وصحاح العربية"
+        },
+        "heading": "[أبا]",
+        "last_page": 5664966,
+        "page": "2259",
+        "page_id": 5664961,
+        "volume": "6"
+      },
+      {
+        "book": {
+          "author": "نديم مرعشلي وأسامة مرعشلي",
+          "name": "tajdid",
+          "title": "تجديد الصحاح"
+        },
+        "heading": "[أبا]",
+        "last_page": 6118712,
+        "page": "17",
+        "page_id": 6118712,
+        "volume": ""
+      },
+      {
+        "book": {
+          "author": "زين الدين الرازي",
+          "name": "mukhtar",
+          "title": "مختار الصحاح"
+        },
+        "heading": "أب ا:",
+        "last_page": 5656758,
+        "page": "12",
+        "page_id": 5656734,
+        "volume": ""
+      },
+      {
+        "book": {
+          "author": "أبو موسى المديني",
+          "name": "majmu",
+          "title": "المجموع المغيث في غريبي القرآن والحديث"
+        },
+        "heading": "(أبا)",
+        "last_page": 4753206,
+        "page": "24",
+        "page_id": 4753204,
+        "volume": "1"
+      },
+      {
+        "book": {
+          "author": "الراغب الأصفهاني",
+          "name": "mufradat",
+          "title": "المفردات في غريب القرآن"
+        },
+        "heading": "أبا",
+        "last_page": 5789954,
+        "page": "57",
+        "page_id": 5789953,
+        "volume": ""
+      },
+      {
+        "book": {
+          "author": "محمد طاهر الفتني الكجراتي",
+          "name": "bihar",
+          "title": "مجمع بحار الأنوار"
+        },
+        "heading": "[أبا]",
+        "last_page": 4319416,
+        "page": "10",
+        "page_id": 4319416,
+        "volume": "1"
+      }
+    ],
+    "sources": [
+      {
+        "author": "محمد طاهر الفتني الكجراتي",
+        "name": "bihar",
+        "title": "مجمع بحار الأنوار"
+      },
+      {
+        "author": "ابن دريد",
+        "name": "jamhara",
+        "title": "جمهرة اللغة"
+      },
+      {
+        "author": "أبو موسى المديني",
+        "name": "majmu",
+        "title": "المجموع المغيث في غريبي القرآن والحديث"
+      },
+      {
+        "author": "الراغب الأصفهاني",
+        "name": "mufradat",
+        "title": "المفردات في غريب القرآن"
+      },
+      {
+        "author": "زين الدين الرازي",
+        "name": "mukhtar",
+        "title": "مختار الصحاح"
+      },
+      {
+        "author": "أبو نصر الجوهري",
+        "name": "sihah",
+        "title": "الصحاح تاج اللغة وصحاح العربية"
+      },
+      {
+        "author": "الأزهري",
+        "name": "tahdhib",
+        "title": "تهذيب اللغة"
+      },
+      {
+        "author": "نديم مرعشلي وأسامة مرعشلي",
+        "name": "tajdid",
+        "title": "تجديد الصحاح"
+      }
+    ],
+    "spelling": "أبا"
+  }
+]

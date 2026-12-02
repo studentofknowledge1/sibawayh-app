@@ -1,0 +1,89 @@
+# Developing Sibawayh
+
+Sibawayh is a [Tauri 2](https://tauri.app) app. A Rust core reads the lexicon and books from SQLite and answers an
+HTTP API. A Svelte 5 frontend draws the window from that API.
+
+## The code
+
+```
+crates/sibawayh-db/   the dbs: lookup, pages, the user's data (user.db), the first-run build (firstrun.rs),
+                      the stable ids (keys.rs), and sibawayh-pack, which packs the dbs for the installers
+crates/sibawayh-api/  the /v1 API (axum): routes, the OpenAPI spec and its Swagger page at /docs, the loopback server
+src-tauri/            the Tauri shell: serves the API on the sibawayh:// scheme, runs the first-run build
+src/, index.html      the frontend (Svelte 5, TypeScript)
+e2e/                  Playwright tests against the API on the test db (tests/), and the app window's own test (window/)
+testdata/             a small test db, cut from the real ones by tools/cut-test-db.sh
+data/                 lexicon.db and books.db (not in git); SOURCE.md gives their sha256
+tools/                ci.sh (every check), pack.sh, package.sh, window-test.sh; data/ holds the fixes applied to the dbs
+packaging/aur/        the Arch package, the .deb repacked
+.github/workflows/    packages.yml: every package, built on GitHub
+```
+
+## The data
+
+`lexicon.db` and `books.db` are built by a separate project and copied into `data/`, read-only: the app never writes
+them. `data/SOURCE.md` gives their sha256. The packages carry them packed: zstd, without the indexes, the full-text
+search and the derived columns. The app rebuilds those at its first start.
+
+The packed dbs are published as the release named `data`. To run the app without the source dbs, download them:
+
+```sh
+gh release download data --repo studentofknowledge1/sibawayh-app --dir target/packed
+```
+
+## Build and run
+
+You need Rust, Node with npm, and on Linux webkit2gtk-4.1 and gtk3. From the repo's root:
+
+```sh
+npm install                                                                   # once
+cargo run --release -p sibawayh-db --bin sibawayh-pack -- data target/packed  # only with data/, after it changes (~2 min)
+npx tauri build --no-bundle                                                   # the release app
+SIBAWAYH_PACKED=$PWD/target/packed target/release/sibawayh-app                # run it
+SIBAWAYH_PACKED=$PWD/target/packed npx tauri dev                              # or the dev app, which reloads on changes
+```
+
+## Test
+
+```sh
+tools/ci.sh                                          # every check, in order; logs in target/ci/
+cargo test --release -- --ignored --test-threads=2   # the full-data tests, which need data/
+tools/window-test.sh [deb|rpm|appimage|arch]         # a Linux package's own window, with the network blocked
+```
+
+`tools/ci.sh` runs the formatters, the linters, the Rust tests with their coverage, svelte-check, Vitest and the
+Playwright tests. Read it for the tools it needs.
+
+The window test unpacks a package and drives its window through `tauri-driver`: the first start, a lookup, a page of
+a book, a copy with its citation, the export. Any packet other than loopback fails it. It needs `tauri-driver`,
+WebKitWebDriver, `tcpdump`, `xdotool`, `unshare` and an X11 display.
+
+## Packages
+
+**On GitHub,** `.github/workflows/packages.yml` builds every package: Windows (NSIS), macOS (a universal dmg), Linux
+(.deb, .rpm, AppImage) and Arch.
+- Run it by hand (Actions → packages → Run workflow): the packages are the run's artifacts.
+- Push a version tag (`git tag v1.0.1 && git push origin v1.0.1`): they are published as that tag's release, a
+  pre-release when the version has a suffix (`v1.1.0-rc.1`).
+
+The workflow takes the packed dbs from the `data` release and checks them against `data/SOURCE.md`. When `data/`
+changes, update both:
+
+```sh
+tools/pack.sh
+gh release upload data target/packed/{lexicon.db.zst,books.db.zst,manifest.json} --clobber
+```
+
+**Locally,** `tools/package.sh` builds the four Linux packages and prints their sizes. The Arch package needs
+`makepkg`. The header of `packaging/aur/PKGBUILD` says what to change to publish it on the AUR.
+
+## The API
+
+The window reaches the API through the `sibawayh://` scheme. `GET /v1/status` reports the first-run build's progress.
+The Swagger page is at `/docs`.
+
+Other programs can reach the same API on 127.0.0.1 once the user turns it on in the settings, or with
+`POST /v1/settings` `{"loopback": {"enabled": true}}`. The port is 28461 by default.
+
+`GET /v1/trail` gives what a bug report needs: the last 100 calls, the version and the dbs' sha256. Replaying those
+calls on the same release returns the same bytes.

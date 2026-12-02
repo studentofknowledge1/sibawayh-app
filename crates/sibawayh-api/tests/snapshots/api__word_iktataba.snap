@@ -1,0 +1,458 @@
+---
+source: crates/sibawayh-api/tests/api.rs
+expression: body
+---
+{
+  "id": "172a94c9-b480-596c-a9e5-bae01f97167a",
+  "item": {
+    "display": "كتب",
+    "id": "d5d1d200-721d-531f-bbb3-e41a2cd97160",
+    "kind": "root"
+  },
+  "rows": [
+    {
+      "attestations": [
+        {
+          "book": {
+            "author": "الخليل بن أحمد الفراهيدي",
+            "name": "ayn",
+            "title": "العين"
+          },
+          "form": "واكْتَتَبَ",
+          "page": "342",
+          "page_id": 1431567,
+          "span": {
+            "end_b": 153,
+            "start_b": 133
+          },
+          "volume": "5"
+        },
+        {
+          "book": {
+            "author": "الأزهري",
+            "name": "tahdhib",
+            "title": "تهذيب اللغة"
+          },
+          "form": "اكْتَتَبَ",
+          "page": "88",
+          "page_id": 2325891,
+          "span": {
+            "end_b": 1559,
+            "start_b": 1541
+          },
+          "volume": "10"
+        },
+        {
+          "book": {
+            "author": "ابن منظور",
+            "name": "lisan",
+            "title": "لسان العرب"
+          },
+          "form": "اكْتَتَبَ",
+          "page": "698",
+          "page_id": 1437374,
+          "span": {
+            "end_b": 2653,
+            "start_b": 2635
+          },
+          "volume": "1"
+        },
+        {
+          "book": {
+            "author": "الصغاني",
+            "name": "takmila",
+            "title": "التكملة والذيل والصلة للصغاني"
+          },
+          "form": "اكْتَتَبَ",
+          "page": "252",
+          "page_id": 4965553,
+          "span": {
+            "end_b": 650,
+            "start_b": 632
+          },
+          "volume": "1"
+        },
+        {
+          "book": {
+            "author": "زين الدين الرازي",
+            "name": "mukhtar",
+            "title": "مختار الصحاح"
+          },
+          "form": "اكْتَتَبَ",
+          "page": "266",
+          "page_id": 5659492,
+          "span": {
+            "end_b": 840,
+            "start_b": 822
+          },
+          "volume": ""
+        },
+        {
+          "book": {
+            "author": "زين الدين الرازي",
+            "name": "mukhtar",
+            "title": "مختار الصحاح"
+          },
+          "form": "وَاكْتَتَبَ",
+          "page": "266",
+          "page_id": 5659492,
+          "span": {
+            "end_b": 992,
+            "start_b": 970
+          },
+          "volume": ""
+        },
+        {
+          "book": {
+            "author": "ابن الأثير، مجد الدين أبو السعادات",
+            "name": "nihaya",
+            "title": "النهاية في غريب الحديث والأثر"
+          },
+          "form": "اكْتَتَبَ",
+          "page": "148",
+          "page_id": 5819260,
+          "span": {
+            "end_b": 1362,
+            "start_b": 1344
+          },
+          "volume": "4"
+        },
+        {
+          "book": {
+            "author": "عبد الغافر الفارسي",
+            "name": "gharaib",
+            "title": "مجمع الغرائب ومنبع الرغائب"
+          },
+          "form": "اكْتَتَبَ",
+          "page": "22",
+          "page_id": 6449845,
+          "span": {
+            "end_b": 307,
+            "start_b": 289
+          },
+          "volume": "10"
+        }
+      ],
+      "correct": null,
+      "form": "اكْتَتَبَ",
+      "links": [
+        {
+          "correct": null,
+          "head": "أمْسَكَ",
+          "kind": "synonym",
+          "misprint": false,
+          "references": [
+            {
+              "of": "اكْتَتَبَ",
+              "quote": {
+                "book": {
+                  "author": "الصغاني",
+                  "name": "takmila",
+                  "title": "التكملة والذيل والصلة للصغاني"
+                },
+                "correct": null,
+                "end_b": 1637,
+                "end_page": 4965553,
+                "misprint": false,
+                "page": "252",
+                "page_id": 4965553,
+                "start_b": 1623,
+                "text": "أمْسَكَ",
+                "volume": "1"
+              },
+              "text": "أمْسَكَ"
+            }
+          ],
+          "target": null
+        },
+        {
+          "correct": null,
+          "head": "كَتَبَ",
+          "kind": "synonym",
+          "misprint": false,
+          "references": [
+            {
+              "of": "اكْتَتَبَ",
+              "quote": {
+                "book": {
+                  "author": "زين الدين الرازي",
+                  "name": "mukhtar",
+                  "title": "مختار الصحاح"
+                },
+                "correct": null,
+                "end_b": 863,
+                "end_page": 5659492,
+                "misprint": false,
+                "page": "266",
+                "page_id": 5659492,
+                "start_b": 851,
+                "text": "كَتَبَ",
+                "volume": ""
+              },
+              "text": "كَتَبَ"
+            }
+          ],
+          "target": {
+            "id": "a069928a-3bc2-5bc4-91ee-1dd845b0929a",
+            "kind": "word"
+          }
+        }
+      ],
+      "meanings": [
+        {
+          "head": "كَتَب اسمه في الفرض",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "الخليل بن أحمد الفراهيدي",
+                  "name": "ayn",
+                  "title": "العين"
+                },
+                "correct": null,
+                "end_b": 206,
+                "end_page": 1431567,
+                "misprint": false,
+                "page": "342",
+                "page_id": 1431567,
+                "start_b": 171,
+                "text": "كَتَب اسمه في الفرض",
+                "volume": "5"
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "إِذا سَأَلهُ أَنْ يَكتُبَ لَهُ كتابا فِي حاجةٍ",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "الأزهري",
+                  "name": "tahdhib",
+                  "title": "تهذيب اللغة"
+                },
+                "correct": null,
+                "end_b": 2059,
+                "end_page": 2325891,
+                "misprint": false,
+                "page": "88",
+                "page_id": 2325891,
+                "start_b": 1974,
+                "text": "إِذا سَأَلهُ أَنْ يَكتُبَ لَهُ كتابا فِي حاجةٍ",
+                "volume": "10"
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "الرّجُلُ مِنْ أَهلِ الفَيْءِ فُرِضَ لَهُ فِي الديوانِ فرضٌ فلمَّا نُدبَ للجهَادِ ذَكَرَ أَنَّه من الضَّمْنَى، وهم الزَّمْنىَ وَهُوَ غيرُ ضَمِنٍ",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "الأزهري",
+                  "name": "tahdhib",
+                  "title": "تهذيب اللغة"
+                },
+                "correct": null,
+                "end_b": 1911,
+                "end_page": 2325891,
+                "misprint": false,
+                "page": "88",
+                "page_id": 2325891,
+                "start_b": 1645,
+                "text": "الرّجُلُ مِنْ أَهلِ الفَيْءِ فُرِضَ لَهُ فِي الديوانِ فرضٌ فلمَّا نُدبَ للجهَادِ ذَكَرَ أَنَّه من الضَّمْنَى، وهم الزَّمْنىَ وَهُوَ غيرُ ضَمِنٍ",
+                "volume": "10"
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "مَنْ كَتَبَ نَفْسَهُ فِي دِيوانِ السُّلْطَانِ ضَمِنًا",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "عبد الغافر الفارسي",
+                  "name": "gharaib",
+                  "title": "مجمع الغرائب ومنبع الرغائب"
+                },
+                "correct": null,
+                "end_b": 520,
+                "end_page": 6449845,
+                "misprint": false,
+                "page": "22",
+                "page_id": 6449845,
+                "start_b": 420,
+                "text": "مَنْ كَتَبَ نَفْسَهُ فِي دِيوانِ السُّلْطَانِ ضَمِنًا",
+                "volume": "10"
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "مَنْ كَتَبَ اسْمَه فِي دِيوَانِ الزَّمْنَي وَلَمْ يَكُنْ زَمِناً",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "ابن الأثير، مجد الدين أبو السعادات",
+                  "name": "nihaya",
+                  "title": "النهاية في غريب الحديث والأثر"
+                },
+                "correct": null,
+                "end_b": 1597,
+                "end_page": 5819260,
+                "misprint": false,
+                "page": "148",
+                "page_id": 5819260,
+                "start_b": 1477,
+                "text": "مَنْ كَتَبَ اسْمَه فِي دِيوَانِ الزَّمْنَي وَلَمْ يَكُنْ زَمِناً",
+                "volume": "4"
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "إذا سألَه أن يَكْتُبَ له كتابًا في حاجَة",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "الصغاني",
+                  "name": "takmila",
+                  "title": "التكملة والذيل والصلة للصغاني"
+                },
+                "correct": null,
+                "end_b": 751,
+                "end_page": 4965553,
+                "misprint": false,
+                "page": "252",
+                "page_id": 4965553,
+                "start_b": 678,
+                "text": "إذا سألَه أن يَكْتُبَ له كتابًا في حاجَة",
+                "volume": "1"
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "كَتَبَ نَفْسَهُ فِي دِيوَانِ السُّلْطَانِ",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "زين الدين الرازي",
+                  "name": "mukhtar",
+                  "title": "مختار الصحاح"
+                },
+                "correct": null,
+                "end_b": 1086,
+                "end_page": 5659492,
+                "misprint": false,
+                "page": "266",
+                "page_id": 5659492,
+                "start_b": 1008,
+                "text": "كَتَبَ نَفْسَهُ فِي دِيوَانِ السُّلْطَانِ",
+                "volume": ""
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "إِذا كَتَبَ نفسَه فِي دِيوانِ السُّلْطان",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "ابن منظور",
+                  "name": "lisan",
+                  "title": "لسان العرب"
+                },
+                "correct": null,
+                "end_b": 3479,
+                "end_page": 1437374,
+                "misprint": false,
+                "page": "698",
+                "page_id": 1437374,
+                "start_b": 3404,
+                "text": "إِذا كَتَبَ نفسَه فِي دِيوانِ السُّلْطان",
+                "volume": "1"
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "سأَله أَن يَكْتُبَ لَهُ كِتاباً فِي حَاجَةٍ",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "ابن منظور",
+                  "name": "lisan",
+                  "title": "لسان العرب"
+                },
+                "correct": null,
+                "end_b": 2769,
+                "end_page": 1437374,
+                "misprint": false,
+                "page": "698",
+                "page_id": 1437374,
+                "start_b": 2689,
+                "text": "سأَله أَن يَكْتُبَ لَهُ كِتاباً فِي حَاجَةٍ",
+                "volume": "1"
+              }
+            }
+          ],
+          "weight": 1
+        },
+        {
+          "head": "مَنْ كَتَبَ اسْمَه فِي دِيوانِ الزَّمْنَى وَلَمْ يَكُنْ زَمِناً",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "ابن منظور",
+                  "name": "lisan",
+                  "title": "لسان العرب"
+                },
+                "correct": null,
+                "end_b": 5452,
+                "end_page": 1437375,
+                "misprint": false,
+                "page": "699",
+                "page_id": 1437375,
+                "start_b": 5334,
+                "text": "مَنْ كَتَبَ اسْمَه فِي دِيوانِ الزَّمْنَى وَلَمْ يَكُنْ زَمِناً",
+                "volume": "1"
+              }
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "misprint": false,
+      "row": 0,
+      "vowelled": true
+    }
+  ]
+}

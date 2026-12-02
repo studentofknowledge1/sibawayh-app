@@ -1,0 +1,22 @@
+# The Arch package, for the AUR once there is a public release: the release's .deb repacked, so it
+# carries the same files (the app, the packed dbs, the .desktop file and the icons) on the system's WebKitGTK.
+# tools/package.sh builds it from the .deb it has just built. To publish: set url, prefix the source with the
+# release's URL ("Sibawayh_${_ver}_amd64.deb::https://…/Sibawayh_${_ver}_amd64.deb"), put that file's sha256 in
+# sha256sums, and regenerate .SRCINFO (makepkg --printsrcinfo > .SRCINFO).
+pkgname=sibawayh-bin
+_ver=1.0.0 # the app's version (src-tauri/tauri.conf.json); tools/package.sh checks they agree
+pkgver=${_ver//-/}
+pkgrel=1
+pkgdesc='The classical Arabic lexicon, with its books (offline)'
+arch=('x86_64')
+license=('GPL-3.0-or-later')
+depends=('webkit2gtk-4.1' 'gtk3')
+provides=('sibawayh')
+conflicts=('sibawayh')
+options=('!strip' '!debug')
+source=("Sibawayh_${_ver}_amd64.deb")
+sha256sums=('SKIP')
+
+package() {
+  bsdtar -xf data.tar.gz -C "$pkgdir"
+}

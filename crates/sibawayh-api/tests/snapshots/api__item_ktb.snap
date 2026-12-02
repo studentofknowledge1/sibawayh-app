@@ -1,0 +1,54 @@
+---
+source: crates/sibawayh-api/tests/api.rs
+expression: body
+---
+{
+  "counts": {
+    "books": 21,
+    "meanings": 272,
+    "words": 412
+  },
+  "display": "كتب",
+  "entries": [],
+  "exception": false,
+  "exceptions": [],
+  "forms": [],
+  "has_words": true,
+  "held": null,
+  "id": "d5d1d200-721d-531f-bbb3-e41a2cd97160",
+  "kind": "root",
+  "links": [],
+  "matched_words": [],
+  "meanings": [],
+  "named": false,
+  "note": null,
+  "root_meanings": [
+    {
+      "head": "أصلٌ صحيح واحد يدلُّ على جمع شيء إلى شيءٍ",
+      "references": [
+        {
+          "cites": [],
+          "quote": {
+            "book": {
+              "author": "ابن فارس",
+              "name": "maqayis",
+              "title": "معجم مقاييس اللغة"
+            },
+            "correct": null,
+            "end_b": 999,
+            "end_page": 5394228,
+            "misprint": false,
+            "page": "158",
+            "page_id": 5394228,
+            "start_b": 925,
+            "text": "أصلٌ صحيح واحد يدلُّ على جمع شيء إلى شيءٍ",
+            "volume": "5"
+          }
+        }
+      ],
+      "weight": 1
+    }
+  ],
+  "variants": [],
+  "via": "id"
+}

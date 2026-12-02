@@ -1,0 +1,16 @@
+# The Playwright tests' server (QA): the app's /v1 API on the test db, on 127.0.0.1, as the app runs it, without a
+# window. Its own workspace: not part of the app, not under the app's gates.
+[package]
+name = "sibawayh-e2e-server"
+description = "The /v1 API on the test db for the Playwright tests"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace]
+
+[dependencies]
+sibawayh-api = { path = "../../crates/sibawayh-api" }
+sibawayh-db = { path = "../../crates/sibawayh-db" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal"] }

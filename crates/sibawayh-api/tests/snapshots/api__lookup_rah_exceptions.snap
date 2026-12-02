@@ -1,0 +1,244 @@
+---
+source: crates/sibawayh-api/tests/api.rs
+expression: rwh
+---
+[
+  {
+    "book": {
+      "author": "أبو نصر الجوهري",
+      "name": "sihah",
+      "title": "الصحاح تاج اللغة وصحاح العربية"
+    },
+    "end_b": 75,
+    "end_page": 5661212,
+    "form": "راح",
+    "page": "368",
+    "page_id": 5661212,
+    "quote": "راح",
+    "root": "روح",
+    "root_id": "66c04d57-7b4e-5687-8444-45afe9b81181",
+    "start_b": 67,
+    "volume": "1"
+  },
+  {
+    "book": {
+      "author": "الخليل بن أحمد الفراهيدي",
+      "name": "ayn",
+      "title": "العين"
+    },
+    "end_b": 1324,
+    "end_page": 1430644,
+    "form": "راح",
+    "page": "292",
+    "page_id": 1430644,
+    "quote": "راح",
+    "root": "ريح",
+    "root_id": "5f444288-6d62-533f-9e2f-bdbcb2b34d58",
+    "start_b": 1316,
+    "volume": "3"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 394,
+    "end_page": 2324437,
+    "form": "راحٌ",
+    "page": "140",
+    "page_id": 2324437,
+    "quote": "راحٌ",
+    "root": "روح",
+    "root_id": "66c04d57-7b4e-5687-8444-45afe9b81181",
+    "start_b": 386,
+    "volume": "5"
+  },
+  {
+    "book": {
+      "author": "الخليل بن أحمد الفراهيدي",
+      "name": "ayn",
+      "title": "العين"
+    },
+    "end_b": 1324,
+    "end_page": 1430644,
+    "form": "راحٌ",
+    "page": "292",
+    "page_id": 1430644,
+    "quote": "راحٌ",
+    "root": "ريح",
+    "root_id": "5f444288-6d62-533f-9e2f-bdbcb2b34d58",
+    "start_b": 1316,
+    "volume": "3"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 3466,
+    "end_page": 2324436,
+    "form": "راحَ",
+    "page": "139",
+    "page_id": 2324436,
+    "quote": "راحَ",
+    "root": "روح",
+    "root_id": "66c04d57-7b4e-5687-8444-45afe9b81181",
+    "start_b": 3458,
+    "volume": "5"
+  },
+  {
+    "book": {
+      "author": "الخليل بن أحمد الفراهيدي",
+      "name": "ayn",
+      "title": "العين"
+    },
+    "end_b": 178,
+    "end_page": 1430646,
+    "form": "راحَ",
+    "page": "294",
+    "page_id": 1430646,
+    "quote": "راحَ",
+    "root": "ريح",
+    "root_id": "5f444288-6d62-533f-9e2f-bdbcb2b34d58",
+    "start_b": 170,
+    "volume": "3"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 749,
+    "end_page": 2324438,
+    "form": "راَحٌ",
+    "page": "141",
+    "page_id": 2324438,
+    "quote": "راَحٌ",
+    "root": "روح",
+    "root_id": "66c04d57-7b4e-5687-8444-45afe9b81181",
+    "start_b": 739,
+    "volume": "5"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 749,
+    "end_page": 2324438,
+    "form": "راَحٌ",
+    "page": "141",
+    "page_id": 2324438,
+    "quote": "راَحٌ",
+    "root": "ريح",
+    "root_id": "5f444288-6d62-533f-9e2f-bdbcb2b34d58",
+    "start_b": 739,
+    "volume": "5"
+  },
+  {
+    "book": {
+      "author": "ابن دريد",
+      "name": "jamhara",
+      "title": "جمهرة اللغة"
+    },
+    "end_b": 266,
+    "end_page": 2328359,
+    "form": "رَاح",
+    "page": "526",
+    "page_id": 2328359,
+    "quote": "رَاح",
+    "root": "روح",
+    "root_id": "66c04d57-7b4e-5687-8444-45afe9b81181",
+    "start_b": 258,
+    "volume": "1"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 2096,
+    "end_page": 2324436,
+    "form": "رَاح",
+    "page": "139",
+    "page_id": 2324436,
+    "quote": "رَاح",
+    "root": "ريح",
+    "root_id": "5f444288-6d62-533f-9e2f-bdbcb2b34d58",
+    "start_b": 2086,
+    "volume": "5"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 91,
+    "end_page": 2324437,
+    "form": "رَاحٌ",
+    "page": "140",
+    "page_id": 2324437,
+    "quote": "رَاحٌ",
+    "root": "روح",
+    "root_id": "66c04d57-7b4e-5687-8444-45afe9b81181",
+    "start_b": 81,
+    "volume": "5"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 91,
+    "end_page": 2324437,
+    "form": "رَاحٌ",
+    "page": "140",
+    "page_id": 2324437,
+    "quote": "رَاحٌ",
+    "root": "ريح",
+    "root_id": "5f444288-6d62-533f-9e2f-bdbcb2b34d58",
+    "start_b": 81,
+    "volume": "5"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 2096,
+    "end_page": 2324436,
+    "form": "رَاحَ",
+    "page": "139",
+    "page_id": 2324436,
+    "quote": "رَاحَ",
+    "root": "روح",
+    "root_id": "66c04d57-7b4e-5687-8444-45afe9b81181",
+    "start_b": 2086,
+    "volume": "5"
+  },
+  {
+    "book": {
+      "author": "الأزهري",
+      "name": "tahdhib",
+      "title": "تهذيب اللغة"
+    },
+    "end_b": 2096,
+    "end_page": 2324436,
+    "form": "رَاحَ",
+    "page": "139",
+    "page_id": 2324436,
+    "quote": "رَاحَ",
+    "root": "ريح",
+    "root_id": "5f444288-6d62-533f-9e2f-bdbcb2b34d58",
+    "start_b": 2086,
+    "volume": "5"
+  }
+]

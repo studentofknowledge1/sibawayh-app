@@ -1,0 +1,32 @@
+[package]
+name = "sibawayh-api"
+description = "Sibawayh's /v1 API: axum routes, their OpenAPI description and Swagger page, the loopback server and its guards"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio", "query"] }
+http = "1"
+http-body-util = "0.1"
+serde.workspace = true
+serde_json.workspace = true
+sibawayh-db = { path = "../sibawayh-db" }
+thiserror.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "macros"] }
+tower = { version = "0.5", features = ["util"] }
+utoipa = { workspace = true, features = ["axum_extras"] }
+utoipa-axum = "0.3"
+utoipa-swagger-ui = { version = "10", features = ["axum", "vendored"] }
+uuid.workspace = true
+
+[dev-dependencies]
+rusqlite.workspace = true
+sha2 = "0.10"
+insta = { version = "1", features = ["json", "redactions"] }
+tokio = { version = "1", features = ["io-util", "time"] }
+tempfile.workspace = true

@@ -1,0 +1,14 @@
+---
+source: crates/sibawayh-api/tests/api.rs
+expression: body
+---
+{
+  "error": null,
+  "progress": {
+    "done": 3,
+    "step": "search",
+    "total": 10
+  },
+  "state": "building",
+  "version": "[version]"
+}

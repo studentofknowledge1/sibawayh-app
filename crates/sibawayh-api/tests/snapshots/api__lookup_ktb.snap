@@ -1,0 +1,879 @@
+---
+source: crates/sibawayh-api/tests/api.rs
+expression: body
+---
+{
+  "books": [],
+  "folded": "كتب",
+  "found_as": null,
+  "items": [
+    {
+      "counts": {
+        "books": 21,
+        "meanings": 272,
+        "words": 412
+      },
+      "display": "كتب",
+      "entries": [],
+      "exception": false,
+      "exceptions": [],
+      "forms": [
+        "كتب",
+        "كتبٍ",
+        "كتَبَ",
+        "كَتَب",
+        "كَتَبَ",
+        "كَتَّبَ",
+        "كَتْبٍ",
+        "كُتب",
+        "كُتَبٌ",
+        "كُتُب",
+        "كُتُبٌ",
+        "كُتُبٍ",
+        "كُتِبَ",
+        "كُتْبٌ"
+      ],
+      "has_words": true,
+      "held": null,
+      "id": "d5d1d200-721d-531f-bbb3-e41a2cd97160",
+      "kind": "root",
+      "links": [],
+      "matched_words": [
+        {
+          "correct": null,
+          "form": "كتب",
+          "id": "9eddd7a8-6db9-59a6-96f6-3eaebd849700",
+          "meanings": [
+            {
+              "head": "إِذا جمع حُرُوفه",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن دريد",
+                      "name": "jamhara",
+                      "title": "جمهرة اللغة"
+                    },
+                    "correct": null,
+                    "end_b": 3484,
+                    "end_page": 2328088,
+                    "misprint": false,
+                    "page": "255",
+                    "page_id": 2328088,
+                    "start_b": 3454,
+                    "text": "إِذا جمع حُرُوفه",
+                    "volume": "1"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "حَيّ من الْعَرَب",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن دريد",
+                      "name": "jamhara",
+                      "title": "جمهرة اللغة"
+                    },
+                    "correct": null,
+                    "end_b": 634,
+                    "end_page": 2328089,
+                    "misprint": false,
+                    "page": "256",
+                    "page_id": 2328089,
+                    "start_b": 604,
+                    "text": "حَيّ من الْعَرَب",
+                    "volume": "1"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "أَن يشد فَمه حَتَّى لَا يقطر مِنْهُ شَيْء",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن سيده",
+                      "name": "muhkam",
+                      "title": "المحكم والمحيط الأعظم"
+                    },
+                    "correct": null,
+                    "end_b": 1103,
+                    "end_page": 3073655,
+                    "misprint": false,
+                    "page": "777",
+                    "page_id": 3073655,
+                    "start_b": 1028,
+                    "text": "أَن يشد فَمه حَتَّى لَا يقطر مِنْهُ شَيْء",
+                    "volume": "6"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "خرزه بسيرين",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن سيده",
+                      "name": "muhkam",
+                      "title": "المحكم والمحيط الأعظم"
+                    },
+                    "correct": null,
+                    "end_b": 1005,
+                    "end_page": 3073655,
+                    "misprint": false,
+                    "page": "777",
+                    "page_id": 3073655,
+                    "start_b": 984,
+                    "text": "خرزه بسيرين",
+                    "volume": "6"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "خزم حياءها بِحَلقَة حَدِيد أَو صفر وَختم عَلَيْهِ لِئَلَّا ينزى عَلَيْهَا",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن سيده",
+                      "name": "muhkam",
+                      "title": "المحكم والمحيط الأعظم"
+                    },
+                    "correct": null,
+                    "end_b": 1676,
+                    "end_page": 3073655,
+                    "misprint": false,
+                    "page": "777",
+                    "page_id": 3073655,
+                    "start_b": 1540,
+                    "text": "خزم حياءها بِحَلقَة حَدِيد أَو صفر وَختم عَلَيْهِ لِئَلَّا ينزى عَلَيْهَا",
+                    "volume": "6"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "ظأرها فخزم منخريها لِئَلَّا تشم البو فَلَا تَرَ أمه",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن سيده",
+                      "name": "muhkam",
+                      "title": "المحكم والمحيط الأعظم"
+                    },
+                    "correct": null,
+                    "end_b": 2212,
+                    "end_page": 3073655,
+                    "misprint": false,
+                    "page": "777",
+                    "page_id": 3073655,
+                    "start_b": 2118,
+                    "text": "ظأرها فخزم منخريها لِئَلَّا تشم البو فَلَا تَرَ أمه",
+                    "volume": "6"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "علمه الْكتاب",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن سيده",
+                      "name": "muhkam",
+                      "title": "المحكم والمحيط الأعظم"
+                    },
+                    "correct": null,
+                    "end_b": 2302,
+                    "end_page": 3073654,
+                    "misprint": false,
+                    "page": "776",
+                    "page_id": 3073654,
+                    "start_b": 2279,
+                    "text": "علمه الْكتاب",
+                    "volume": "6"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "هيأها كَتِيبَة كَتِيبَة",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن سيده",
+                      "name": "muhkam",
+                      "title": "المحكم والمحيط الأعظم"
+                    },
+                    "correct": null,
+                    "end_b": 419,
+                    "end_page": 3073656,
+                    "misprint": false,
+                    "page": "778",
+                    "page_id": 3073656,
+                    "start_b": 375,
+                    "text": "هيأها كَتِيبَة كَتِيبَة",
+                    "volume": "6"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "أوجب عليهم الجلاء من ديارهم",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "السمين الحلبي",
+                      "name": "umdat",
+                      "title": "عمدة الحفاظ في تفسير أشرف الألفاظ"
+                    },
+                    "correct": null,
+                    "end_b": 918,
+                    "end_page": 4873896,
+                    "misprint": false,
+                    "page": "372",
+                    "page_id": 4873896,
+                    "start_b": 868,
+                    "text": "أوجب عليهم الجلاء من ديارهم",
+                    "volume": "3"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "حكم وقضى بذلك وأثبته في اللوح المحفوظ",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "السمين الحلبي",
+                      "name": "umdat",
+                      "title": "عمدة الحفاظ في تفسير أشرف الألفاظ"
+                    },
+                    "correct": null,
+                    "end_b": 486,
+                    "end_page": 4873896,
+                    "misprint": false,
+                    "page": "372",
+                    "page_id": 4873896,
+                    "start_b": 418,
+                    "text": "حكم وقضى بذلك وأثبته في اللوح المحفوظ",
+                    "volume": "3"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "ما قضاه وقدره وأبرمه",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "السمين الحلبي",
+                      "name": "umdat",
+                      "title": "عمدة الحفاظ في تفسير أشرف الألفاظ"
+                    },
+                    "correct": null,
+                    "end_b": 607,
+                    "end_page": 4873897,
+                    "misprint": false,
+                    "page": "373",
+                    "page_id": 4873897,
+                    "start_b": 570,
+                    "text": "ما قضاه وقدره وأبرمه",
+                    "volume": "3"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "فرض من صلاة الجمعة",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "محمد طاهر الفتني الكجراتي",
+                      "name": "bihar",
+                      "title": "مجمع بحار الأنوار"
+                    },
+                    "correct": null,
+                    "end_b": 1146,
+                    "end_page": 4321572,
+                    "misprint": false,
+                    "page": "366",
+                    "page_id": 4321572,
+                    "start_b": 1113,
+                    "text": "فرض من صلاة الجمعة",
+                    "volume": "4"
+                  }
+                }
+              ],
+              "weight": 1
+            }
+          ],
+          "misprint": false,
+          "row": 0,
+          "vowelled": false
+        },
+        {
+          "correct": null,
+          "form": "كَتَبَ",
+          "id": "a069928a-3bc2-5bc4-91ee-1dd845b0929a",
+          "meanings": [
+            {
+              "head": "أوجب الله عليهم الإخلاء لديارهم",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "الراغب الأصفهاني",
+                      "name": "mufradat",
+                      "title": "المفردات في غريب القرآن"
+                    },
+                    "correct": null,
+                    "end_b": 3052,
+                    "end_page": 5790595,
+                    "misprint": false,
+                    "page": "699",
+                    "page_id": 5790595,
+                    "start_b": 2994,
+                    "text": "أوجب الله عليهم الإخلاء لديارهم",
+                    "volume": ""
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "أوجبها عليكم",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "الراغب الأصفهاني",
+                      "name": "mufradat",
+                      "title": "المفردات في غريب القرآن"
+                    },
+                    "correct": null,
+                    "end_b": 2036,
+                    "end_page": 5790596,
+                    "misprint": false,
+                    "page": "700",
+                    "page_id": 5790596,
+                    "start_b": 2013,
+                    "text": "أوجبها عليكم",
+                    "volume": ""
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "ما قدّره وقضاه",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "الراغب الأصفهاني",
+                      "name": "mufradat",
+                      "title": "المفردات في غريب القرآن"
+                    },
+                    "correct": null,
+                    "end_b": 1488,
+                    "end_page": 5790596,
+                    "misprint": false,
+                    "page": "700",
+                    "page_id": 5790596,
+                    "start_b": 1462,
+                    "text": "ما قدّره وقضاه",
+                    "volume": ""
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "وهبها الله لكم",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "الراغب الأصفهاني",
+                      "name": "mufradat",
+                      "title": "المفردات في غريب القرآن"
+                    },
+                    "correct": null,
+                    "end_b": 1862,
+                    "end_page": 5790596,
+                    "misprint": false,
+                    "page": "700",
+                    "page_id": 5790596,
+                    "start_b": 1836,
+                    "text": "وهبها الله لكم",
+                    "volume": ""
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "أَن يَشُدَّ فمَه حَتَّى لَا يَقْطُرَ مِنْهُ شَيْءٌ",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن منظور",
+                      "name": "lisan",
+                      "title": "لسان العرب"
+                    },
+                    "correct": null,
+                    "end_b": 526,
+                    "end_page": 1437377,
+                    "misprint": false,
+                    "page": "701",
+                    "page_id": 1437377,
+                    "start_b": 433,
+                    "text": "أَن يَشُدَّ فمَه حَتَّى لَا يَقْطُرَ مِنْهُ شَيْءٌ",
+                    "volume": "1"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "خَرَزَه بِسَيرين",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن منظور",
+                      "name": "lisan",
+                      "title": "لسان العرب"
+                    },
+                    "correct": null,
+                    "end_b": 376,
+                    "end_page": 1437377,
+                    "misprint": false,
+                    "page": "701",
+                    "page_id": 1437377,
+                    "start_b": 345,
+                    "text": "خَرَزَه بِسَيرين",
+                    "volume": "1"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "خَزَمَ حياءَها بحَلْقةِ حديدٍ أَو صُفْرٍ تَضُمُّ شُفْرَيْ حيائِها، لِئَلَّا يُنْزَى عَلَيْهَا",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن منظور",
+                      "name": "lisan",
+                      "title": "لسان العرب"
+                    },
+                    "correct": null,
+                    "end_b": 2171,
+                    "end_page": 1437377,
+                    "misprint": false,
+                    "page": "701",
+                    "page_id": 1437377,
+                    "start_b": 1996,
+                    "text": "خَزَمَ حياءَها بحَلْقةِ حديدٍ أَو صُفْرٍ تَضُمُّ شُفْرَيْ حيائِها، لِئَلَّا يُنْزَى عَلَيْهَا",
+                    "volume": "1"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "ظَأَرها، فَخَزَمَ مَنْخَرَيْها بشيءٍ، لِئَلَّا تَشُمَّ البَوَّ، فَلَا تَرْأَمَه",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن منظور",
+                      "name": "lisan",
+                      "title": "لسان العرب"
+                    },
+                    "correct": null,
+                    "end_b": 3235,
+                    "end_page": 1437377,
+                    "misprint": false,
+                    "page": "701",
+                    "page_id": 1437377,
+                    "start_b": 3085,
+                    "text": "ظَأَرها، فَخَزَمَ مَنْخَرَيْها بشيءٍ، لِئَلَّا تَشُمَّ البَوَّ، فَلَا تَرْأَمَه",
+                    "volume": "1"
+                  }
+                }
+              ],
+              "weight": 1
+            }
+          ],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كُتِبَ",
+          "id": "70364d3a-6093-55ca-bbcc-39f0352fccc2",
+          "meanings": [
+            {
+              "head": "والناقة إذا ظئرت [على ولد غيرها] «٢» كُتِبَ منخراها بخيط لئلا تشم البو والرأم",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "الخليل بن أحمد الفراهيدي",
+                      "name": "ayn",
+                      "title": "العين"
+                    },
+                    "correct": null,
+                    "end_b": 780,
+                    "end_page": 1431566,
+                    "misprint": false,
+                    "page": "341",
+                    "page_id": 1431566,
+                    "start_b": 641,
+                    "text": "والناقة إذا ظئرت [على ولد غيرها] «٢» كُتِبَ منخراها بخيط لئلا تشم البو والرأم",
+                    "volume": "5"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "والنَّاقة إِذا ظُئِرَتْ على وَلَدِ غَيرهَا كُتِبَ مَنْخِراهَا بخيطٍ قبلَ حلِّ الدُّرْجَةِ عَنْهَا ليَكون أَرْأَمَ لَهَا",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "الأزهري",
+                      "name": "tahdhib",
+                      "title": "تهذيب اللغة"
+                    },
+                    "correct": null,
+                    "end_b": 847,
+                    "end_page": 2325891,
+                    "misprint": false,
+                    "page": "88",
+                    "page_id": 2325891,
+                    "start_b": 624,
+                    "text": "والنَّاقة إِذا ظُئِرَتْ على وَلَدِ غَيرهَا كُتِبَ مَنْخِراهَا بخيطٍ قبلَ حلِّ الدُّرْجَةِ عَنْهَا ليَكون أَرْأَمَ لَهَا",
+                    "volume": "10"
+                  }
+                }
+              ],
+              "weight": 1
+            },
+            {
+              "head": "والناقةُ إِذا ظَئِرَتْ عَلَى غَيْرِ وَلَدِهَا، كُتِبَ مَنْخُراها بخَيْطٍ، قبلَ حَلِّ الدُّرْجَة عَنْهَا، ليكونَ أَرْأَم لَهَا",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن منظور",
+                      "name": "lisan",
+                      "title": "لسان العرب"
+                    },
+                    "correct": null,
+                    "end_b": 2983,
+                    "end_page": 1437377,
+                    "misprint": false,
+                    "page": "701",
+                    "page_id": 1437377,
+                    "start_b": 2748,
+                    "text": "والناقةُ إِذا ظَئِرَتْ عَلَى غَيْرِ وَلَدِهَا، كُتِبَ مَنْخُراها بخَيْطٍ، قبلَ حَلِّ الدُّرْجَة عَنْهَا، ليكونَ أَرْأَم لَهَا",
+                    "volume": "1"
+                  }
+                }
+              ],
+              "weight": 1
+            }
+          ],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كَتَّبَ",
+          "id": "0c1621a3-3310-57f3-a604-e642b4d85bad",
+          "meanings": [
+            {
+              "head": "عبَّاها كتيبةً كتيبةً",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "أبو نصر الجوهري",
+                      "name": "sihah",
+                      "title": "الصحاح تاج اللغة وصحاح العربية"
+                    },
+                    "correct": null,
+                    "end_b": 252,
+                    "end_page": 5660893,
+                    "misprint": false,
+                    "page": "209",
+                    "page_id": 5660893,
+                    "start_b": 212,
+                    "text": "عبَّاها كتيبةً كتيبةً",
+                    "volume": "1"
+                  }
+                },
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "نديم مرعشلي وأسامة مرعشلي",
+                      "name": "tajdid",
+                      "title": "تجديد الصحاح"
+                    },
+                    "correct": null,
+                    "end_b": 1486,
+                    "end_page": 6123062,
+                    "misprint": false,
+                    "page": "4367",
+                    "page_id": 6123062,
+                    "start_b": 1446,
+                    "text": "عبَّاها كتيبةً كتيبةً",
+                    "volume": ""
+                  }
+                }
+              ],
+              "weight": 2
+            },
+            {
+              "head": "هَيَّأَها كَتِيبةً كَتِيبَةً",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن منظور",
+                      "name": "lisan",
+                      "title": "لسان العرب"
+                    },
+                    "correct": null,
+                    "end_b": 4099,
+                    "end_page": 1437377,
+                    "misprint": false,
+                    "page": "701",
+                    "page_id": 1437377,
+                    "start_b": 4045,
+                    "text": "هَيَّأَها كَتِيبةً كَتِيبَةً",
+                    "volume": "1"
+                  }
+                }
+              ],
+              "weight": 1
+            }
+          ],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كُتُبٌ",
+          "id": "a8f5430d-9cd1-515c-8ab3-0bb3dedd7346",
+          "meanings": [
+            {
+              "head": "أحكامٌ مستقيمة",
+              "references": [
+                {
+                  "cites": [],
+                  "quote": {
+                    "book": {
+                      "author": "ابن فارس",
+                      "name": "maqayis",
+                      "title": "معجم مقاييس اللغة"
+                    },
+                    "correct": null,
+                    "end_b": 512,
+                    "end_page": 5394229,
+                    "misprint": false,
+                    "page": "159",
+                    "page_id": 5394229,
+                    "start_b": 485,
+                    "text": "أحكامٌ مستقيمة",
+                    "volume": "5"
+                  }
+                }
+              ],
+              "weight": 1
+            }
+          ],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كتبٍ",
+          "id": "87d2d40c-18d9-5dc2-bfe4-9e4a862908c0",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كتَبَ",
+          "id": "2b687b7c-86d2-55a2-84e0-1c9a13bb86e1",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كَتَب",
+          "id": "b84b4a05-2317-5fa7-9d03-5267e70694bd",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كَتْبٍ",
+          "id": "1971c196-a915-5a72-96b1-05343de144d3",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كُتب",
+          "id": "a80e6277-a624-5629-a637-4ac7e0352122",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كُتَبٌ",
+          "id": "c79d5685-19ed-5ccd-bd15-ef2b341e186b",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كُتُب",
+          "id": "f60b2e5d-63fc-56b9-9762-85fbd4b71890",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كُتُبٍ",
+          "id": "004aab17-0b49-5cd7-86e4-aaa0c04bc493",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        },
+        {
+          "correct": null,
+          "form": "كُتْبٌ",
+          "id": "c4d1cf73-456d-52a6-b4f7-92233f1223ee",
+          "meanings": [],
+          "misprint": false,
+          "row": 0,
+          "vowelled": true
+        }
+      ],
+      "meanings": [],
+      "named": true,
+      "note": null,
+      "root_meanings": [
+        {
+          "head": "أصلٌ صحيح واحد يدلُّ على جمع شيء إلى شيءٍ",
+          "references": [
+            {
+              "cites": [],
+              "quote": {
+                "book": {
+                  "author": "ابن فارس",
+                  "name": "maqayis",
+                  "title": "معجم مقاييس اللغة"
+                },
+                "correct": null,
+                "end_b": 999,
+                "end_page": 5394228,
+                "misprint": false,
+                "page": "158",
+                "page_id": 5394228,
+                "start_b": 925,
+                "text": "أصلٌ صحيح واحد يدلُّ على جمع شيء إلى شيءٍ",
+                "volume": "5"
+              }
+            }
+          ],
+          "weight": 1
+        }
+      ],
+      "variants": [],
+      "via": "derivative"
+    }
+  ],
+  "query": "كتب",
+  "stage": "lexicon"
+}

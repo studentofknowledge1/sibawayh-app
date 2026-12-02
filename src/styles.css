@@ -1,0 +1,317 @@
+/* The palette and the fonts. CSS logical properties only: the interface is right-to-left in Arabic,
+   left-to-right in English. */
+/* One palette: a deep teal ground, pale luminous lines, a warm accent at their tips and on what is
+   chosen, glass surfaces; soft and light by day, the same tokens */
+:root {
+  --arabic: "Amiri";
+  --bg: #eef3f0;
+  --ground: radial-gradient(120% 90% at 22% 18%, #fbfdfb 0%, #eaf2ee 45%, #dde8e3 100%);
+  --fg: #17302b;
+  --muted: #557069;
+  --grey: #7b8f8a;
+  --line: rgba(23, 60, 52, 0.12);
+  --branch: #8a5a12;
+  --tag: rgba(138, 90, 18, 0.12);
+  --mark: #ffe08a;
+  --alert: #b23b30;
+  /* glass: a surface, its border, its shadow */
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(255, 255, 255, 0.85);
+  --edge: rgba(23, 60, 52, 0.14);
+  --shadow: 0 0.6em 1.8em -0.8em rgba(20, 60, 50, 0.35);
+  /* the fan: its lines, the warm accent at their tips and on the chosen, the orb, the stage's light */
+  --ray: #2c7d6f;
+  --glow: #a8741a;
+  --glow-soft: rgba(168, 116, 26, 0.35);
+  /* the orb green in every theme, each its own: here a fresh emerald */
+  --orb: #f2fff8;
+  --orb-2: #12b76a;
+  --halo: rgba(44, 125, 111, 0.16);
+  --stage: radial-gradient(70% 80% at var(--orb-at, 20%) 50%, rgba(255, 255, 255, 0.9), transparent 70%);
+  --card: var(--surface);
+  color: var(--fg);
+  background: var(--ground) fixed, var(--bg);
+  font-family: system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+/* the reading theme: cream paper and brown ink, for long reading; the same tokens, its contrasts those
+   of src/lib/palette.test.ts. From the evidence:
+   - dark text on a light ground: read better than light on dark, by younger and older adults alike (Piepenbrock,
+     Mayr, Mund and Buchner 2013, "Positive display polarity is advantageous for both younger and older adults",
+     Ergonomics 56(7)); and the ink a dark brown, not black, on cream, not white, which "can appear too dazzling" (the
+     British Dyslexia Association's Dyslexia Style Guide, 2023);
+   - the paper of the e-readers' sepia themes, warm (Pocket's and Firefox's reader view: #5b4636 on #f4ecd8, 7.5:1),
+     with a darker ink: 10.6:1 on the ground, 11.4 to 11.8 on the cards, WCAG's AAA (7:1) without the glare of 21:1;
+   - the accents tuned for cream: copper links, old-gold tips and rings, deep teal branches, the orb a deeper, warm
+     jade in an ivory light, a saffron highlight. */
+:root[data-theme="reading"] {
+  --bg: #f4ecd8;
+  --ground: radial-gradient(120% 90% at 22% 18%, #fbf6ea 0%, #f3ead6 45%, #ebe0c9 100%);
+  --fg: #43301f;
+  --muted: #6b5845;
+  --grey: #927f6b;
+  --line: rgba(67, 48, 31, 0.13);
+  --branch: #8c4a16;
+  --tag: rgba(140, 74, 22, 0.12);
+  --mark: #f2cd6c;
+  --alert: #a3302a;
+  --surface: rgba(255, 250, 239, 0.55);
+  --surface-2: rgba(255, 251, 243, 0.8);
+  --edge: rgba(67, 48, 31, 0.16);
+  --shadow: 0 0.6em 1.8em -0.8em rgba(67, 48, 31, 0.3);
+  --ray: #2e6a5d;
+  --glow: #9d6713;
+  --glow-soft: rgba(157, 103, 19, 0.35);
+  --orb: #f8f3dc;
+  --orb-2: #3b7a4e;
+  --halo: rgba(46, 106, 93, 0.15);
+  --stage: radial-gradient(70% 80% at var(--orb-at, 20%) 50%, rgba(255, 249, 235, 0.85), transparent 70%);
+}
+/* the dark theme: the same tokens */
+:root[data-theme="dark"] {
+  --bg: #0a1618;
+  --ground: radial-gradient(110% 90% at 24% 30%, #123236 0%, #0a1d20 40%, #0a1618 85%);
+  --fg: #e3eeea;
+  --muted: #8ea8a2;
+  --grey: #617e78;
+  --line: rgba(190, 235, 222, 0.1);
+  --branch: #e9c27d;
+  --tag: rgba(233, 194, 125, 0.14);
+  --mark: #6b5418;
+  --alert: #f08a80;
+  --surface: rgba(22, 48, 50, 0.5);
+  --surface-2: rgba(28, 58, 60, 0.75);
+  --edge: rgba(200, 240, 228, 0.13);
+  --shadow: 0 0.8em 2.2em -0.8em rgba(0, 0, 0, 0.7);
+  --ray: #bfe8dc;
+  --glow: #f2c879;
+  --glow-soft: rgba(242, 200, 121, 0.35);
+  /* a luminous mint */
+  --orb: #eafff4;
+  --orb-2: #6cf0bf;
+  --halo: rgba(120, 220, 200, 0.14);
+  --stage: radial-gradient(60% 75% at var(--orb-at, 20%) 50%, rgba(40, 110, 110, 0.28), transparent 70%);
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+/* the search field's own clearing cross (Chromium, WebKit): the field is cleared by the keys, the cross not drawn */
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+/* a glass surface: the top bar, the side panel, the cards */
+.glass {
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+/* a glass pane: the item's identity and side notes, the welcome, the panel's lists, a book's page */
+.pane {
+  box-sizing: border-box;
+  padding: 0.8em 1.3em;
+  border-radius: 1em;
+  background: linear-gradient(160deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--edge);
+  box-shadow: var(--shadow);
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+/* a control: a glass pill, lit when hovered, pressed or chosen; .primary carries the warm accent */
+.pill {
+  font-size: 0.9em;
+  line-height: 1.4;
+  padding: 0.3em 1em;
+  border: 1px solid var(--edge);
+  border-radius: 1em;
+  background: var(--surface);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.pill:hover:enabled,
+.pill[aria-pressed="true"],
+.pill[aria-selected="true"],
+.pill.primary {
+  border-color: var(--glow);
+  color: var(--branch);
+}
+.pill[aria-pressed="true"],
+.pill[aria-selected="true"] {
+  background: var(--tag);
+  box-shadow: 0 0 1em -0.3em var(--glow-soft);
+}
+.pill:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+/* a field: glass, its focus a soft glow */
+input:not([type="checkbox"], [type="file"]),
+select {
+  box-sizing: border-box;
+  padding: 0.3em 0.8em;
+  border: 1px solid var(--edge);
+  border-radius: 0.7em;
+  background: var(--surface-2);
+}
+input[type="checkbox"] {
+  accent-color: var(--glow);
+}
+input::file-selector-button {
+  font: inherit;
+  color: inherit;
+  margin-inline-end: 0.8em;
+  padding: 0.2em 0.9em;
+  border: 1px solid var(--edge);
+  border-radius: 1em;
+  background: var(--surface);
+  cursor: pointer;
+}
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+  box-shadow: 0 0 1em -0.2em var(--glow-soft);
+}
+/* a small label: a kind, a count, a language code */
+.chip {
+  font-size: 0.85em;
+  padding: 0.15em 0.8em;
+  border-radius: 1em;
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  color: var(--muted);
+}
+/* what is waiting or empty: quiet */
+.quiet {
+  color: var(--muted);
+}
+/* Arabic text in the chosen bundled font, in both interfaces, then Amiri for what the chosen one lacks (Latin,
+   punctuation), and no generic family: none of the bundled fonts has a glyph for the joiner U+034F, so WebKit would
+   draw a word's last letter, its haraka and the joiner in the first family that has all three (the generic serif:
+   FreeSerif on Linux), cut from the word; with none listed it keeps the bundled font, which draws the joiner as
+   nothing. */
+[lang="ar"] {
+  font-family: var(--arabic), "Amiri";
+}
+[dir="rtl"][lang="ar"] {
+  text-align: start;
+}
+/* a quote or a hit in a page: lit */
+mark {
+  background: var(--mark);
+  color: inherit;
+  border-radius: 0.3em;
+  box-shadow: 0 0 0 0.15em var(--mark);
+}
+.flag {
+  color: var(--alert);
+  font-size: 0.85em;
+}
+.error {
+  color: var(--alert);
+  padding: 0.4em 1em;
+  border-inline-start: 3px solid var(--alert);
+  border-radius: 0.4em;
+  background: var(--surface);
+}
+.result {
+  font-size: 1.1em;
+}
+button.ref {
+  font: inherit;
+  font-size: 0.8em;
+  border: none;
+  background: none;
+  color: var(--branch);
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+/* a node's small actions: a translation's "+", a bookmark, a copy */
+button.act {
+  font: inherit;
+  font-size: 0.8em;
+  line-height: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.1em 0.35em;
+}
+/* the fan's drawing under its text (Tree, FanArc), from the start side: the right in a right-to-left interface */
+svg.fan {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+svg.fan:dir(rtl) {
+  transform: scaleX(-1);
+}
+/* its lines: fine and luminous over a soft glow, brightening to a lit tip; the chosen one warm (Tree, FanArc) */
+svg.fan path {
+  fill: none;
+  stroke-linecap: round;
+}
+svg.fan .under {
+  stroke: var(--ray);
+  stroke-opacity: 0.07;
+}
+svg.fan .tip {
+  fill: var(--glow);
+  opacity: 0.22;
+}
+svg.fan .dot {
+  fill: var(--glow);
+}
+svg.fan .on .line {
+  stroke: var(--glow);
+}
+svg.fan .on .under {
+  stroke: var(--glow);
+  stroke-opacity: 0.28;
+}
+svg.fan .dim .line {
+  stroke: var(--grey);
+  stroke-dasharray: 3 4;
+}
+svg.fan .dim .under,
+svg.fan .dim .tip {
+  display: none;
+}
+svg.fan .dim .dot {
+  fill: var(--grey);
+}
+[hidden] {
+  display: none !important;
+}
+/* a list of rows: each a light glass line */
+.list {
+  list-style: none;
+  padding: 0;
+  margin-block: 0.6em;
+  display: grid;
+  gap: 0.4em;
+}
+.list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6em;
+  padding: 0.45em 0.9em;
+  border: 1px solid var(--edge);
+  border-radius: 0.8em;
+  background: var(--surface);
+}
