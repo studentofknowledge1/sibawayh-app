@@ -24,7 +24,8 @@ jobs:
           - os: windows-latest
             args: --bundles nsis
             out: target/release/bundle/nsis/*.exe
-          - os: macos-latest
+          # Intel: GitHub's arm64 Macs often find no free runner; the dmg is universal either way
+          - os: macos-15-intel
             args: --bundles dmg --target universal-apple-darwin
             out: target/universal-apple-darwin/release/bundle/dmg/*.dmg
           - os: ubuntu-24.04
