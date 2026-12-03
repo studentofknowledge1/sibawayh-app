@@ -101,7 +101,31 @@ gh release upload data target/packed/{lexicon.db.zst,books.db.zst,manifest.json}
 ```
 
 **Locally,** `tools/package.sh` builds the four Linux packages and prints their sizes. The Arch package needs
-`makepkg`. The header of `packaging/aur/PKGBUILD` says what to change to publish it on the AUR.
+`makepkg`.
+
+**On the AUR,** `sibawayh-bin` is `packaging/aur/PKGBUILD` with the release .deb's sha256. `tools/aur.sh` copies it
+into a clone of the AUR repo, writes `.SRCINFO` and commits; you push. It is not automatic: pushing from GitHub
+would mean keeping the AUR's SSH key in the repo's secrets.
+
+Once, with your SSH key added to your AUR account:
+
+```sh
+git clone ssh://aur@aur.archlinux.org/sibawayh-bin.git ../sibawayh-bin
+```
+
+Every release:
+
+1. Bump the version (`Cargo.toml`, `package.json`, `src-tauri/tauri.conf.json`, `_ver` in the PKGBUILD; then
+   `cargo update --workspace` and `npm install` refresh the lockfiles), commit, and push a tag (`git tag v1.0.2 && git push origin main v1.0.2`).
+2. Wait for the packages workflow to publish the release (about 30 minutes): the script reads its `SHA256SUMS`.
+3. From the repo's root:
+   ```sh
+   tools/aur.sh ../sibawayh-bin && git -C ../sibawayh-bin push
+   ```
+4. Update the version in the README's download links.
+
+AUR users get it with their next update (`yay -Syu`). To fix only the package for the same version, raise `pkgrel`
+in the PKGBUILD and run step 3 again.
 
 ## The API
 
