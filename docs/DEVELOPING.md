@@ -3,6 +3,32 @@
 Sibawayh is a [Tauri 2](https://tauri.app) app. A Rust core reads the lexicon and books from SQLite and answers an
 HTTP API. A Svelte 5 frontend draws the window from that API.
 
+## The stack
+
+**The core, in Rust** (edition 2021):
+- [rusqlite](https://github.com/rusqlite/rusqlite) 0.43, with SQLite bundled: the dbs, opened read-only; FTS5 with
+  the trigram tokenizer for the full-text search; the user's data in its own user.db.
+- [axum](https://github.com/tokio-rs/axum) 0.8 on [tokio](https://tokio.rs): the `/v1` HTTP API.
+- [utoipa](https://github.com/juhaku/utoipa) 6 and utoipa-swagger-ui 10: the OpenAPI spec and its Swagger page, served
+  from the app itself, with no network.
+- [zstd](https://github.com/gyscos/zstd-rs): the packed dbs. sha2 and uuid (v5): the checksums and the stable ids.
+
+**The shell:** [Tauri 2](https://tauri.app), with tauri-plugin-dialog for the save dialogs. The window is the
+system's web view (WebView2 on Windows, WKWebView on macOS, WebKitGTK 4.1 on Linux), and it reaches the API through
+the `sibawayh://` scheme, not the network.
+
+**The frontend:** [Svelte 5](https://svelte.dev) (runes) and TypeScript, built with [Vite](https://vite.dev) 6. The
+Arabic fonts are Amiri, Scheherazade New, Lateef and Harmattan, bundled through Fontsource, so nothing loads from the
+web.
+
+**The checks:**
+- Rust: rustfmt, clippy, the tests with cargo-llvm-cov for coverage, cargo-audit, cargo-deny and cargo-machete.
+- Frontend: svelte-check, [Vitest](https://vitest.dev) 4, and [Playwright](https://playwright.dev) for the end-to-end
+  tests.
+- Scripts: shellcheck.
+
+**The packages:** Tauri's bundler (NSIS, dmg, deb, rpm, AppImage), makepkg for Arch, and GitHub Actions.
+
 ## The code
 
 ```
