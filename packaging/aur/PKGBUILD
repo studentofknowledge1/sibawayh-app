@@ -4,7 +4,7 @@
 # release's URL ("Sibawayh_${_ver}_amd64.deb::https://…/Sibawayh_${_ver}_amd64.deb"), put that file's sha256 in
 # sha256sums, and regenerate .SRCINFO (makepkg --printsrcinfo > .SRCINFO).
 pkgname=sibawayh-bin
-_ver=1.0.0 # the app's version (src-tauri/tauri.conf.json); tools/package.sh checks they agree
+_ver=1.0.1 # the app's version (src-tauri/tauri.conf.json); tools/package.sh checks they agree
 pkgver=${_ver//-/}
 pkgrel=1
 pkgdesc='The classical Arabic lexicon, with its books (offline)'

@@ -163,7 +163,7 @@
     busy = "item";
     error = undefined;
     try {
-      words = ordered((await api.itemWords(item.id)).words);
+      words = ordered((await api.itemWords(item.id)).words, hit);
       return true;
     } catch (e) {
       error = () => t().error(reason(e));

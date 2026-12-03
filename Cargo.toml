@@ -5,7 +5,7 @@ members = ["crates/sibawayh-db", "crates/sibawayh-api", "src-tauri"]
 [workspace.package]
 edition = "2021"
 license = "GPL-3.0-or-later"
-version = "1.0.0"
+version = "1.0.1"
 
 [workspace.dependencies]
 rusqlite = { version = "0.43", features = ["bundled"] }

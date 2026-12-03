@@ -55,9 +55,10 @@ export const opening = (item: Pick<Item, "named" | "matched_words">): MatchedWor
 export const marked = (item: Pick<Item, "named" | "matched_words">): Set<string> =>
   new Set(opening(item)?.meanings.map((b) => b.head));
 
-/** A root's words as the arc shows them: the most meanings first, down to none; equal counts in the
- * API's (the db's) order (a stable sort). */
-export const ordered = (words: Word[]): Word[] => [...words].sort((a, b) => b.meanings - a.meanings);
+/** A root's words as the arc shows them: the searched words first, then the others; each group with the most
+ * meanings first, down to none; equal counts in the API's (the db's) order (a stable sort). */
+export const ordered = (words: Word[], hit: (w: Word) => boolean = () => false): Word[] =>
+  [...words].sort((a, b) => Number(hit(b)) - Number(hit(a)) || b.meanings - a.meanings);
 
 /** A word's key: rows sharing a UUID apart by the API's `row`, their place in `GET /v1/words/{id}` (never by
  * order). */

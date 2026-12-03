@@ -102,6 +102,12 @@ describe("the tree", () => {
     expect(ordered(ws).map((w) => w.id)).toEqual(["b", "f", "e", "d", "a", "c"]);
   });
 
+  it("puts the searched words first, each group by its meanings", () => {
+    const ws = [word("a", "أ", 0), word("e", "ه", 1), word("b", "ب", 5), word("d", "د", 3), word("f", "و", 2)];
+    const hit = (w: { id: string }) => w.id === "a" || w.id === "d";
+    expect(ordered(ws, hit).map((w) => w.id)).toEqual(["d", "a", "b", "f", "e"]);
+  });
+
   it("keys rows sharing a UUID apart by the API's row, never by order", () => {
     expect([word("x", "بِأَبَاهُ", 1, 1), word("x", "بِأَبَاهُ", 1, 0)].map(wordKey)).toEqual(["w:x:1", "w:x:0"]);
   });
