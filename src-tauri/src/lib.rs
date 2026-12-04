@@ -147,7 +147,18 @@ pub fn exit_code(result: tauri::Result<()>) -> ExitCode {
 
 /// Runs the app until its window closes.
 pub fn run() -> tauri::Result<()> {
-    let builder = tauri::Builder::default().plugin(tauri_plugin_dialog::init());
+    let builder = tauri::Builder::default();
+    // one app at a time: started again, it brings the running one's window forward and ends, so two never build or
+    // open the same data (on Windows the second failed: its files in use). First, before the other plugins.
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _, _| {
+        if let Some(window) = app.get_webview_window("main") {
+            let _ = window.unminimize();
+            let _ = window.show();
+            let _ = window.set_focus();
+        }
+    }));
+    let builder = builder.plugin(tauri_plugin_dialog::init());
     app(builder, Api::default(), dirs, export::save_dialog).run(tauri::generate_context!())
 }
 
