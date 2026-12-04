@@ -2,7 +2,7 @@
   "license": "GPL-3.0-or-later",
   "name": "sibawayh-app",
   "private": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -43,6 +43,13 @@ jobs:
       - run: git config --global core.autocrlf false
       - uses: actions/checkout@v4
 
+      # a version tag's release notes are its section of CHANGELOG.md: none, and the run stops here, not after the builds
+      - name: The changelog's section
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          grep -q "^## ${GITHUB_REF_NAME#v} " CHANGELOG.md ||
+            { echo "CHANGELOG.md has no section \"## ${GITHUB_REF_NAME#v} — date\"" >&2; exit 1; }
+
       - name: The packed dbs, from the release "data"
         env:
           GH_TOKEN: ${{ github.token }}
@@ -132,10 +139,15 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: CHANGELOG.md
+          sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
 
+      # the notes: the version's section of CHANGELOG.md, then where to install from
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -144,6 +156,7 @@ jobs:
           pre=; [[ $tag == *-* ]] && pre=--prerelease
           find artifacts -type f -exec mv {} . \;
           sha256sum *.exe *.dmg *.deb *.rpm *.AppImage *.pkg.tar.zst > SHA256SUMS
+          awk -v v="${tag#v}" '/^## /{p = ($2 == v); next} p' CHANGELOG.md > notes.md
+          printf '\nThe packages: Windows, macOS, Linux and Arch. How to install: the README.\n' >> notes.md
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --verify-tag $pre --title "Sibawayh $tag" \
-            --notes "The packages of $tag: Windows, macOS, Linux and Arch. How to install: the README." \
-            *.exe *.dmg *.deb *.rpm *.AppImage *.pkg.tar.zst SHA256SUMS
+            --notes-file notes.md *.exe *.dmg *.deb *.rpm *.AppImage *.pkg.tar.zst SHA256SUMS

@@ -90,7 +90,7 @@ WebKitWebDriver, `tcpdump`, `xdotool`, `unshare` and an X11 display.
 (.deb, .rpm, AppImage) and Arch.
 - Run it by hand (Actions → packages → Run workflow): the packages are the run's artifacts.
 - Push a version tag (`git tag v1.0.1 && git push origin v1.0.1`): they are published as that tag's release, a
-  pre-release when the version has a suffix (`v1.1.0-rc.1`).
+  pre-release when the version has a suffix (`v1.1.0-rc.1`), its notes the version's section of `CHANGELOG.md`.
 
 The workflow takes the packed dbs from the `data` release and checks them against `data/SOURCE.md`. When `data/`
 changes, update both:
@@ -116,7 +116,9 @@ git clone ssh://aur@aur.archlinux.org/sibawayh-bin.git ../sibawayh-bin
 Every release:
 
 1. Bump the version (`Cargo.toml`, `package.json`, `src-tauri/tauri.conf.json`, `_ver` in the PKGBUILD; then
-   `cargo update --workspace` and `npm install` refresh the lockfiles), commit, and push a tag (`git tag v1.0.2 && git push origin main v1.0.2`).
+   `cargo update --workspace` and `npm install` refresh the lockfiles) and write its section in `CHANGELOG.md`
+   (`## 1.0.2 — date`, what changed since the last version: the release's notes; without it the workflow stops),
+   commit, and push a tag (`git tag v1.0.2 && git push origin main v1.0.2`).
 2. Wait for the packages workflow to publish the release (about 30 minutes): the script reads its `SHA256SUMS`.
 3. From the repo's root:
    ```sh
