@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
-import { item, openRoot, search, start } from "./ui";
+import { everyRow, item, openRoot, search, start, turnTo } from "./ui";
 
 // The screens at the smallest window (900 × 600: src-tauri/tauri.conf.json), the cards' text whole, a
 // book page opened read from its top, names without the joiner drawn on screen, and the top bar's look.
@@ -101,7 +101,12 @@ test("4.3 a card's text is shown whole, however long, each line joined to its ca
   await start(page);
   await search(page, "كتب");
   const tree = await openRoot(item(page, "كتب"));
-  await tree.locator(".arc button.word:enabled").first().click();
+  // the first word not searched (the searched ones, first on the arc, have shorter meanings), the arc turned to it
+  const plain = await everyRow(tree, (r) =>
+    r.querySelector("button.word:enabled:not(:has(.searched))") ? Number(r.dataset.index) : -1,
+  );
+  await turnTo(tree, plain.find((i) => i >= 0)!);
+  await tree.locator(".arc button.word:enabled:not(:has(.searched))").first().click();
   await expect(tree.locator(".cards .card").first()).toBeVisible();
   const cut = await tree.locator(".cards .head").evaluateAll((heads) =>
     heads.flatMap((h) => {

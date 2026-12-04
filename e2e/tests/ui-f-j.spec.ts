@@ -144,10 +144,13 @@ test("an item, a word and a page are bookmarked, open from the bookmarks, and ar
   await expect(star).toHaveAttribute("aria-pressed", "true");
   // a word
   const tree = await openRoot(card);
-  // the root's first word that opens, the arc turned to it
-  const enabled = await everyRow(tree, (r) => (r.querySelector("button.word:enabled") ? Number(r.dataset.index) : -1));
+  // the root's first word that opens and was not searched (a searched one can be named as the root is: ورد), the
+  // arc turned to it
+  const enabled = await everyRow(tree, (r) =>
+    r.querySelector("button.word:enabled:not(:has(.searched))") ? Number(r.dataset.index) : -1,
+  );
   await turnTo(tree, enabled.find((i) => i >= 0)!);
-  const word = tree.locator(".row", { has: page.locator("button.word:enabled") }).first();
+  const word = tree.locator(".row", { has: page.locator("button.word:enabled:not(:has(.searched))") }).first();
   const form = (await word.locator("button.word .ar").textContent())!.replaceAll("\u034F", "");
   await unmark(request, (b) => b.label === form);
   await word.getByRole("button", { name: `ضع علامة على الكلمة «${form}»` }).click();

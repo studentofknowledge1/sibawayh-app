@@ -1,5 +1,5 @@
 import { type APIRequestContext, expect, type Locator, test } from "@playwright/test";
-import { ar, everyRow, item, openRoot, search, start } from "./ui";
+import { ar, everyRow, item, openRoot, search, start, turnTo } from "./ui";
 
 /** The words the search marked in a root's tree: by their tag, as a role-name query over a root's
  * thousand rows is slow; the tag's being in the accessible name is asserted once. */
@@ -358,9 +358,14 @@ test("راح: either root opens at a row written راح, its meanings shown; bac
     // marked visibly: a border of the branch's colour, not the plain line's
     await expect(hits.first()).toHaveCSS("border-top-width", "2px");
     await expect(hits.first()).toHaveAccessibleName(/بحثك/);
-    // the other rows are not marked
+    // the other rows, after the searched ones, are not marked
+    const plain = await everyRow(tree, (r) =>
+      r.querySelector("button.word:not(:has(.searched))") ? Number(r.dataset.index) : -1,
+    );
+    await turnTo(tree, plain.find((i) => i >= 0)!);
     await expect(tree.locator("button.word:not(:has(.searched))").first()).toHaveCSS("border-top-width", "1px");
-    // one opens to its meanings
+    // one opens to its meanings, the arc turned back to the searched rows (first)
+    await turnTo(tree, 0);
     await tree.getByRole("button", { name: /^راحٌ بحثك معنى واحد$/ }).click();
     await expect(tree.getByText(ar(meaning), { exact: true }).first()).toBeVisible();
   }

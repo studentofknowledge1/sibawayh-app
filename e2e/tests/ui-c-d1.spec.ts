@@ -1,19 +1,19 @@
 import { expect, test, type APIRequestContext, type Locator, type Page } from "@playwright/test";
 import { KTB } from "./ready";
+import type { Item, Word } from "../../src/lib/api";
+import { ordered, searched } from "../../src/lib/tree";
 import { ar, arabic, everyRow, item, openRoot, reach, search, start, turnTo, wordNamed } from "./ui";
 
 test.beforeEach(async ({ page }) => start(page));
 
 const json = async <T>(request: APIRequestContext, path: string): Promise<T> => (await request.get(path)).json();
 
-test("clicking the root opens its 412 words, the most meanings first, each with its count; the 273 with none greyed, all still opening (each has attestations)", async ({
+test("clicking the root opens its 412 words, the searched first, then the most meanings, each with its count; the 273 with none greyed, all still opening (each has attestations)", async ({
   page,
   request,
 }) => {
-  const api = await json<{ words: { form: string; meanings: number; links: number; attestations: number }[] }>(
-    request,
-    `/v1/items/${KTB}/words`,
-  );
+  const api = await json<{ words: Word[] }>(request, `/v1/items/${KTB}/words`);
+  const found = await json<{ items: Item[] }>(request, "/v1/lookup?q=كتب");
   // greyed: no meaning (273); shut: no meaning, no attestation and no link: none under كتب
   const shut = api.words.filter((w) => w.meanings === 0 && w.links === 0 && w.attestations === 0).length;
   expect(shut).toBe(0);
@@ -35,8 +35,8 @@ test("clicking the root opens its 412 words, the most meanings first, each with 
     })
   ).filter((w) => w !== null);
   expect(words).toHaveLength(412);
-  // the most meanings first, down to none; equal counts in the db's order (a stable sort)
-  const shown = [...api.words].sort((a, b) => b.meanings - a.meanings);
+  // the searched words first, then the others, each group with the most meanings first (the app's own order)
+  const shown = ordered(api.words, searched(found.items.find((i) => i.id === KTB)!));
   expect(words.map((w) => w.form)).toEqual(shown.map((w) => w.form));
   expect(words.map((w) => w.count)).toEqual(shown.map((w) => ar(arabic.count.meanings(w.meanings))));
   expect(words.filter((w) => w.grey)).toHaveLength(273);
