@@ -26,7 +26,7 @@ test("clicking the root opens its 412 words, the searched first, then the most m
       const b = r.querySelector<HTMLButtonElement>("button.word");
       return (
         b && {
-          form: b.querySelector(".ar")!.textContent!.replaceAll("\u034F", ""),
+          form: b.querySelector(".ar")!.textContent!.replaceAll("\u200C", ""),
           count: b.querySelector(".count")!.textContent,
           grey: b.classList.contains("grey"),
           disabled: b.disabled,
@@ -93,7 +93,7 @@ test("a misprint row shows its flag and correction; two rows sharing a UUID are 
   await search(page, "أبو");
   const abu = await openRoot(item(page, "أبو"));
   // the twins يَأْبُوه are rows apart: each reached in turn (the arc draws the words on it)
-  const twins = (await everyRow(abu, (r) => (r.querySelector(".ar")?.textContent?.replaceAll("\u034F", "") === "يَأْبُوه" ? r.dataset.index : "")))
+  const twins = (await everyRow(abu, (r) => (r.querySelector(".ar")?.textContent?.replaceAll("\u200C", "") === "يَأْبُوه" ? r.dataset.index : "")))
     .filter((i) => i !== "")
     .map(Number);
   expect(twins).toHaveLength(2);
@@ -200,7 +200,7 @@ test("under ورد, «إذا كان فيها طولٌ» shows under وارد and
   // under one of each form's rows, and is gone once it closes
   const under = tree.locator(".row", { has: page.getByRole("button", { name: /^إذا كان فيها طولٌ/ }) });
   const rows = await everyRow(tree, (r) =>
-    r.querySelector("button.word:enabled") ? [r.querySelector(".ar")!.textContent!.replaceAll("\u034F", ""), Number(r.dataset.index)] : null,
+    r.querySelector("button.word:enabled") ? [r.querySelector(".ar")!.textContent!.replaceAll("\u200C", ""), Number(r.dataset.index)] : null,
   );
   for (const form of ["وارد", "وارِدُ"]) {
     let found = false;
@@ -364,7 +364,7 @@ test("a focused word scrolled far out of the window keeps the focus; the arrow a
   await expect(word).not.toBeInViewport();
   // the next control in its row, the arc being one Tab stop: its translations button, towards the line's end (the left)
   await page.keyboard.press("ArrowLeft");
-  await expect(page.locator(":focus")).toHaveAttribute("aria-label", new RegExp(`«${form!.replaceAll("\u034F", "")}»`));
+  await expect(page.locator(":focus")).toHaveAttribute("aria-label", new RegExp(`«${form!.replaceAll("\u200C", "")}»`));
 });
 
 test("a word clicked at the arc's end opens, the arc not moving under the pointer", async ({ page }) => {

@@ -71,7 +71,7 @@ fn letter(c: char) -> char {
 
 /// the format characters: the zero-width ones and the bidi marks (U+200B-200F), the embeddings and isolates
 /// (U+202A-202E, U+2066-2069), the word joiner (U+2060), the Arabic letter mark (U+061C), the BOM (U+FEFF), and the
-/// combining grapheme joiner (U+034F) the app draws after a word-final mark
+/// combining grapheme joiner (U+034F) the app drew after a word-final mark up to 1.0.2 (U+200C since)
 pub(crate) fn is_format(c: char) -> bool {
     matches!(c as u32, 0x200B..=0x200F | 0x202A..=0x202E | 0x2060 | 0x2066..=0x2069 | 0x061C | 0xFEFF | 0x034F)
 }
@@ -306,6 +306,11 @@ mod tests {
         assert_eq!(fold(" كِتابٌ \n"), " كتاب \n");
         assert_eq!(strip("\u{0627}\u{0653}"), "آ"); // ا + madda above composes to آ (NFC), then stays a letter
         assert_eq!(fold("\u{0627}\u{0653}"), "ا");
+        // the alif wasla and the rarer marks of vocalized texts, which the keyboard types: ٱ as ا, the dagger alif off,
+        // a hamza mark composed with its letter (NFC) then folded
+        assert_eq!(fold("وَٱلْكِتَابُ"), "والكتاب");
+        assert_eq!(fold("هٰذا"), "هذا");
+        assert_eq!(fold("\u{0627}\u{0654}\u{0627}\u{0655}\u{0648}\u{0654}\u{064A}\u{0654}"), "ااؤئ");
         assert_eq!(nfc("  كتب "), "كتب");
     }
 

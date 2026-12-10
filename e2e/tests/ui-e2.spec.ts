@@ -26,6 +26,11 @@ test("the icon by the search field opens an Arabic keyboard; its keys type into 
   await keys.getByRole("button", { name: "ل", exact: true }).click();
   await expect(box).toHaveValue("كلب");
   await expect(box).toBeFocused();
+  // the alif wasla and the rarer marks: typed as they are, and searched as the letters (ٱ as ا, the marks off)
+  await box.fill("");
+  for (const k of ["ٱ", "ل", "ك", "ت"]) await keys.getByRole("button", { name: k, exact: true }).click();
+  for (const k of ["ألف خنجرية", "مدة", "همزة فوق الحرف", "همزة تحت الحرف"]) await keys.getByRole("button", { name: k }).click();
+  await expect(box).toHaveValue("ٱلكت\u0670\u0653\u0654\u0655");
   await box.fill("كَتب");
   await box.press("Enter");
   await expect(item(page, "كتب")).toBeVisible();

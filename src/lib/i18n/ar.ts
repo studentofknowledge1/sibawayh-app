@@ -226,6 +226,10 @@ export const ar = {
     fathatan: "تنوين الفتح",
     dammatan: "تنوين الضم",
     kasratan: "تنوين الكسر",
+    daggerAlif: "ألف خنجرية",
+    madda: "مدة",
+    hamzaAbove: "همزة فوق الحرف",
+    hamzaBelow: "همزة تحت الحرف",
   },
   report: "أبلغ عن مشكلة",
   reportHow:

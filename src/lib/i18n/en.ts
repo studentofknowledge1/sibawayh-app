@@ -177,6 +177,10 @@ export const en: Strings = {
     fathatan: "Tanwin fath",
     dammatan: "Tanwin damm",
     kasratan: "Tanwin kasr",
+    daggerAlif: "Dagger alif",
+    madda: "Madda",
+    hamzaAbove: "Hamza above",
+    hamzaBelow: "Hamza below",
   },
   report: "Report a problem",
   reportHow:

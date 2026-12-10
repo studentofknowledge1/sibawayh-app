@@ -64,9 +64,9 @@ describe("an interface count", () => {
 
 describe("drawn text", () => {
   it("puts a joiner after each word-final mark, and nowhere else", () => {
-    expect(onLine("اللهَ الكِتابُ، ابن")).toBe("اللهَ\u034F الكِتابُ\u034F، ابن");
-    expect(onLine("دريدٍ")).toBe("دريدٍ\u034F");
-    expect(onLine("اللَّهُ")).toBe("اللَّهُ\u034F");
+    expect(onLine("اللهَ الكِتابُ، ابن")).toBe("اللهَ\u200C الكِتابُ\u200C، ابن");
+    expect(onLine("دريدٍ")).toBe("دريدٍ\u200C");
+    expect(onLine("اللَّهُ")).toBe("اللَّهُ\u200C");
     expect(onLine("كتاب")).toBe("كتاب");
   });
 
@@ -77,6 +77,6 @@ describe("drawn text", () => {
   it("names a control by the db's text, never with the joiner drawn on screen, its empty parts left out", () => {
     expect(named(onLine("كَتَبَ"), false, "3 معنى")).toBe("كَتَبَ 3 معنى");
     expect(named("لسان العرب", "")).toBe("لسان العرب");
-    expect(named("اللَّهُ", undefined, null)).not.toContain("\u034F");
+    expect(named("اللَّهُ", undefined, null)).not.toContain("\u200C");
   });
 });

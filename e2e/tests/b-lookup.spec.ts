@@ -274,10 +274,10 @@ test("a pasted word with an invisible mark, presentation forms or punctuation fi
   }
 });
 
-// the app draws U+034F after a word-final mark; a word taken from the screen without the copy event
-// (X11's middle-click paste, a drag into the field) carries it: it is an invisible mark too
-test("a word pasted from the screen with the joiner U+034F finds the same root", async ({ request }) => {
-  for (const q of ["كَتَبَ͏", "كَ͏تَبَ͏"]) {
+// the app draws U+200C after a word-final mark (U+034F up to 1.0.2); a word taken from the screen without the copy
+// event (X11's middle-click paste, a drag into the field) carries it: it is invisible too
+test("a word pasted from the screen with the joiner finds the same root", async ({ request }) => {
+  for (const q of ["كَتَبَ\u200C", "كَ\u200Cتَبَ\u200C", "كَتَبَ\u034F", "كَ\u034Fتَبَ\u034F"]) {
     const r = await lookup(request, q);
     expect([r.stage, nfc(r.items[0]?.display ?? "")], JSON.stringify(q)).toEqual(["lexicon", nfc("كتب")]);
   }

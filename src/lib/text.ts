@@ -58,10 +58,12 @@ export function lead(text: string): [string, string] {
  * aside: a word compared as it reads (a quote that says more than the word). */
 export const bare = (text: string): string => text.replace(/[\u064B-\u0652\u0670\u0640]/g, "");
 
-// Arabic db text is drawn with U+034F (combining grapheme joiner, invisible, joining-transparent, never in the dbs)
-// after each word-final mark, and copied without it: WebKit draws a run moved by the vertical offset of
-// its first drawn glyph, which in right-to-left is the word's last character.
-const JOINER = "\u034F";
+// Arabic db text is drawn with U+200C (the zero-width non-joiner, invisible, never in the dbs) after each word-final
+// mark, and copied without it: WebKit draws a run moved by the vertical offset of its first drawn glyph, which in
+// right-to-left is the word's last character. Every bundled font has it, and it ends a word that ends there anyway.
+// Not U+034F, used up to 1.0.2: no bundled font has that one, so where a system font has the word's last letter, its
+// mark and U+034F (DejaVu Sans), WebKit drew those three in it, cut from the word.
+export const JOINER = "\u200C";
 
 /** Db text as drawn: a joiner after each mark that ends a word or the text; the text otherwise unchanged. */
 export const onLine = (text: string): string => text.replace(/\p{M}(?![\p{L}\p{M}])/gu, `$&${JOINER}`);

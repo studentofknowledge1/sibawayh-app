@@ -188,7 +188,7 @@ export async function reach(tree: Locator, form: string, target: Locator): Promi
         for (let last = -1; ; ) {
           for (const r of t.querySelectorAll<HTMLElement>(".arc .row")) {
             const i = Number(r.dataset.index);
-            if (i > after && [...r.querySelectorAll(".ar")].some((a) => a.textContent?.replaceAll("\u034F", "") === form)) {
+            if (i > after && [...r.querySelectorAll(".ar")].some((a) => a.textContent?.replaceAll("\u200C", "") === form)) {
               await turn(t, i - at());
               return i;
             }

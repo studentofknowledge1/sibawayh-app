@@ -151,7 +151,7 @@ test("an item, a word and a page are bookmarked, open from the bookmarks, and ar
   );
   await turnTo(tree, enabled.find((i) => i >= 0)!);
   const word = tree.locator(".row", { has: page.locator("button.word:enabled:not(:has(.searched))") }).first();
-  const form = (await word.locator("button.word .ar").textContent())!.replaceAll("\u034F", "");
+  const form = (await word.locator("button.word .ar").textContent())!.replaceAll("\u200C", "");
   await unmark(request, (b) => b.label === form);
   await word.getByRole("button", { name: `ضع علامة على الكلمة «${form}»` }).click();
   await expect(page.getByRole("status")).toHaveText("وُضعت العلامة.");

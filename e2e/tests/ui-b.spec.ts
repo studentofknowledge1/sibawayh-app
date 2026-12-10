@@ -354,7 +354,7 @@ test("راح: either root opens at a row written راح, its meanings shown; bac
     await expect(hits.and(page.locator(":enabled")).first()).toBeInViewport();
     // written راح, with or without marks
     for (const form of await hits.locator(".ar").allTextContents())
-      expect(form.replace(/[\u064B-\u065F\u0670\u034F]/g, "")).toBe("راح");
+      expect(form.replace(/[\u064B-\u065F\u0670\u200C]/g, "")).toBe("راح");
     // marked visibly: a border of the branch's colour, not the plain line's
     await expect(hits.first()).toHaveCSS("border-top-width", "2px");
     await expect(hits.first()).toHaveAccessibleName(/بحثك/);

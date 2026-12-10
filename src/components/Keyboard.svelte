@@ -1,6 +1,7 @@
 <script lang="ts">
-  // The virtual Arabic keyboard: the letters in the rows of the usual Arabic layout, the harakat
-  // the search takes, a space and a delete; each key is a button that types into the search field.
+  // The virtual Arabic keyboard: the keys of src/lib/keys.ts, a space and a delete; each key is a button that types
+  // into the search field.
+  import { LETTERS, MARKS } from "../lib/keys";
   import { t } from "../lib/ui.svelte";
 
   interface Props {
@@ -8,22 +9,10 @@
     ondelete: () => void;
   }
   let { ontype, ondelete }: Props = $props();
-
-  const ROWS = ["ضصثقفغعهخحجد", "شسيبلاتنمكط", "ئءؤرىةوزظذ", "أإآ"].map((r) => [...r]);
-  const MARKS = [
-    ["fatha", "َ"],
-    ["damma", "ُ"],
-    ["kasra", "ِ"],
-    ["sukun", "ْ"],
-    ["shadda", "ّ"],
-    ["fathatan", "ً"],
-    ["dammatan", "ٌ"],
-    ["kasratan", "ٍ"],
-  ] as const;
 </script>
 
 <div class="keyboard glass" role="group" aria-label={t().keyboardKeys} dir="rtl" lang="ar">
-  {#each ROWS as row, i (i)}
+  {#each LETTERS as row, i (i)}
     <div class="row">
       {#each row as k (k)}<button type="button" class="pill" onclick={() => ontype(k)}>{k}</button>{/each}
     </div>

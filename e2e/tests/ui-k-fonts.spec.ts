@@ -22,12 +22,12 @@ async function baselineSpread(page: Page, els: Locator): Promise<{ px: number; w
       while (walker.nextNode()) {
         const t = walker.currentNode as Text;
         for (const m of t.data.matchAll(/\S+/g)) {
-          // an Arabic word of three letters or more, punctuation aside
-          if (!/^[\u0621-\u064A\p{M}]{3,}$/u.test(m[0]) || m[0].replace(/\p{M}/gu, "").length < 3) continue;
+          // an Arabic word of three letters or more, punctuation aside, with the joiner after a final mark
+          if (!/^[\u0621-\u064A\p{M}]{3,}\u200C?$/u.test(m[0]) || m[0].replace(/[\p{M}\u200C]/gu, "").length < 3) continue;
           const r = document.createRange();
           r.setStart(t, m.index);
           // the joiner left out: a font without it takes it from the next font, whose line box differs
-          r.setEnd(t, m.index + m[0].replace(/\u034F$/, "").length);
+          r.setEnd(t, m.index + m[0].replace(/\u200C$/, "").length);
           const rects = r.getClientRects();
           const q = rects[0];
           if (rects.length !== 1 || q.bottom < 0 || q.top > innerHeight || q.left < 0 || q.right > innerWidth) continue;
@@ -81,7 +81,7 @@ async function baselineSpread(page: Page, els: Locator): Promise<{ px: number; w
         pg.fillStyle = "#000";
         // WebKit's canvas draws a word as its text does: the probe always ends in the joiner, which keeps a word
         // on its baseline (measured against Chromium, which draws every word on it)
-        pg.fillText(w.word.replace(/\p{M}$/u, "$&\u034F"), probe.width, page.length);
+        pg.fillText(w.word.replace(/\p{M}$/u, "$&\u200C"), probe.width, page.length);
         const own = profile(pg.getImageData(0, 0, probe.width, probe.height).data, probe.width, 0, probe.width, 0, probe.height);
         let best = -1;
         let shift = 0;
@@ -97,7 +97,7 @@ async function baselineSpread(page: Page, els: Locator): Promise<{ px: number; w
         lines.get(key)!.push({ word: w.word, base });
       }
       // the words measured that end in a haraka
-      const final = words.filter((w) => /\p{M}\u034F?$/u.test(w.word)).map((w) => w.word);
+      const final = words.filter((w) => /\p{M}\u200C?$/u.test(w.word)).map((w) => w.word);
       let worst = { px: 0, words: "", lines: 0, final };
       for (const l of lines.values()) {
         if (l.length < 2) continue;
@@ -157,8 +157,8 @@ for (const font of FONTS) {
   });
 }
 
-// the joiner keeps a word whole in every font. No bundled font has a glyph for U+034F: were a family listed after
-// the chosen one that has the word's last letter, its haraka and the joiner (a generic serif: FreeSerif on Linux),
+// the joiner keeps a word whole in every font. Were it a character the bundled font lacks (U+034F, up to 1.0.2), a
+// family that has the word's last letter, its haraka and the joiner (a generic serif: FreeSerif; DejaVu Sans),
 // WebKit would draw those three in it, cut from the word and wider. Drawn whole, the joiner adds no width.
 for (const font of FONTS) {
   test(`11.3 ${font}: a word ending in a haraka is drawn whole with its joiner`, async ({ page }) => {

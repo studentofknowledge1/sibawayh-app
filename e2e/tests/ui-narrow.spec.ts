@@ -175,9 +175,9 @@ test("4.15 a book page without a quote opens and turns with its title, its actio
   await inView();
 });
 
-/** The names of a role's elements holding U+034F: none (the joiner is drawn on screen only). */
+/** The names of a role's elements holding U+200C: none (the joiner is drawn on screen only). */
 const joined = (scope: Page | Locator, role: "button" | "tab" | "article" | "complementary") =>
-  scope.getByRole(role, { name: /͏/ });
+  scope.getByRole(role, { name: /\u200C/ });
 
 test("11.3 no accessible name nor title holds the joiner drawn on screen, the words ending in a haraka among them", async ({
   page,
@@ -186,7 +186,7 @@ test("11.3 no accessible name nor title holds the joiner drawn on screen, the wo
   await search(page, "كتب");
   const tree = await openRoot(item(page, "كتب"));
   // a word ending in a haraka, drawn with the joiner
-  await expect(tree.locator(".arc button.word .ar").filter({ hasText: /͏/ }).first()).toBeAttached();
+  await expect(tree.locator(".arc button.word .ar").filter({ hasText: /\u200C/ }).first()).toBeAttached();
   await tree.locator(".arc button.word:enabled").first().click();
   await tree.locator(".cards button.meaning").first().click();
   await tree.locator(".arc button.ref").first().click();
@@ -197,7 +197,7 @@ test("11.3 no accessible name nor title holds the joiner drawn on screen, the wo
   for (const role of ["button", "tab", "article", "complementary"] as const) await expect(joined(page, role)).toHaveCount(0);
   const attrs = await page.evaluate(() =>
     [...document.querySelectorAll("[aria-label], [title]")].flatMap((e) =>
-      [e.getAttribute("aria-label"), e.getAttribute("title")].filter((v) => v?.includes("͏")),
+      [e.getAttribute("aria-label"), e.getAttribute("title")].filter((v) => v?.includes("\u200C")),
     ),
   );
   expect(attrs).toEqual([]);

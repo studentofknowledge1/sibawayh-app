@@ -526,7 +526,7 @@ test("the settings pick a preferred translation language, none by default; the t
   const index = await tree.locator(".arc .row:has(button.word:not(.grey))").first().getAttribute("data-index");
   await turnTo(tree, Number(index));
   const word = tree.locator(`.arc .row[data-index="${index}"]`);
-  const form = (await word.locator("button.word .ar").textContent())!.replaceAll("\u034F", "");
+  const form = (await word.locator("button.word .ar").textContent())!.replaceAll("\u200C", "");
   await word.locator("button.word").click();
   await expect(tree.locator("button.meaning").first()).toBeVisible();
   // the word, now the orb, closes back to the root's words
@@ -603,5 +603,42 @@ test("a card's text is drawn whole in every bundled font at 12, 18, 24 and 32 px
       });
       expect(out, `${font} ${size}px`).toEqual([]);
     }
+  }
+});
+
+// every Arabic text on screen, in either interface, is drawn in the chosen font's list (styles.css's [lang="ar"]):
+// none in the interface's own (the system's sans-serif), which would draw a word's marks and the joiner in a system
+// font, cut from the word, and the honorifics as boxes where it has none (src/lib/fonts.test.ts checks the list)
+test("11.3 every Arabic text on screen, in Arabic and in English, is in the chosen font's list", async ({ page, request }) => {
+  await page.setViewportSize({ width: 1280, height: 1600 });
+  for (const language of ["ar", "en"]) {
+    expect((await request.post("/v1/settings", { data: { interface: { language } } })).ok()).toBe(true);
+    await start(page);
+    await search(page, "كتب");
+    const tree = await openRoot(item(page, "كتب"));
+    const word = tree.getByRole("button", { name: /^الْكِتابِ / });
+    await (await reach(tree, "الْكِتابِ", word)).first().click();
+    await tree.getByRole("button", { name: /^ما أثبت فيه أعمال العباد/ }).first().click();
+    await tree.locator(".arc button.ref", { hasText: "المفردات في غريب القرآن" }).first().click();
+    await tree.getByRole("button", { name: /^(افتح الصفحة في تبويب|Open the page in a tab)$/ }).click();
+    await expect(page.getByRole("tabpanel").filter({ has: page.locator(".page") }).locator(".text")).toBeVisible();
+    await search(page, "راح");
+    await item(page, "روح").locator("header button.badge").first().click();
+    const outside = await page.evaluate(() => {
+      const probe = document.body.appendChild(Object.assign(document.createElement("span"), { lang: "ar" }));
+      const list = getComputedStyle(probe).fontFamily;
+      probe.remove();
+      const out: string[] = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) {
+        const t = walker.currentNode as Text;
+        const el = t.parentElement!;
+        if (!/[ء-ي]/.test(t.data) || !el.getClientRects().length) continue;
+        const family = getComputedStyle(el).fontFamily;
+        if (family !== list) out.push(`${el.tagName.toLowerCase()}.${[...el.classList].join(".")} «${t.data.trim().slice(0, 30)}»: ${family}`);
+      }
+      return [...new Set(out)];
+    });
+    expect(outside, language).toEqual([]);
   }
 });

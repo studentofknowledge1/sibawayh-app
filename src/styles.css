@@ -194,13 +194,13 @@ input::file-selector-button {
 .quiet {
   color: var(--muted);
 }
-/* Arabic text in the chosen bundled font, in both interfaces, then Amiri for what the chosen one lacks (Latin,
-   punctuation), and no generic family: none of the bundled fonts has a glyph for the joiner U+034F, so WebKit would
-   draw a word's last letter, its haraka and the joiner in the first family that has all three (the generic serif:
-   FreeSerif on Linux), cut from the word; with none listed it keeps the bundled font, which draws the joiner as
-   nothing. */
+/* Arabic text in the chosen bundled font, in both interfaces; what it lacks from Scheherazade New (the honorifics
+   ﷺ ﵁ ﵇ …, which Amiri, Harmattan and KacstNaskh lack: else a system font's, or a box), then Amiri (Latin); and no
+   generic family. A mark or joiner the chosen font lacks, WebKit draws with the word's last letter in the first font
+   that has both, cut from the word: every bundled font has every mark of the dbs and src/lib/text.ts's joiner
+   (src/lib/fonts.test.ts). */
 [lang="ar"] {
-  font-family: var(--arabic), "Amiri";
+  font-family: var(--arabic), "Scheherazade New", "Amiri";
 }
 [dir="rtl"][lang="ar"] {
   text-align: start;

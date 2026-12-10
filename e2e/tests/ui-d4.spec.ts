@@ -87,8 +87,8 @@ test("a selection on a book page is copied with the page's book, volume and page
     getSelection()!.addRange(range);
     return range.toString().trim();
   });
-  expect(drawn).toContain("\u034F");
-  const quote = drawn.replaceAll("\u034F", "");
+  expect(drawn).toContain("\u200C");
+  const quote = drawn.replaceAll("\u200C", "");
   await copy.click();
   await expect.poll(copied).toBe(`${quote}\n— ${title}، ${place}`);
   await saidCopied(page, copy);
@@ -138,7 +138,7 @@ test("a right click on text selected on a book page, in its tab or its card, cop
       el.scrollTop = 0;
       scrollBy(0, range.getBoundingClientRect().top - innerHeight / 2);
       const r = range.getBoundingClientRect();
-      return { quote: range.toString().trim().replaceAll("\u034F", ""), x: r.x + r.width / 2, y: r.y + r.height / 2 };
+      return { quote: range.toString().trim().replaceAll("\u200C", ""), x: r.x + r.width / 2, y: r.y + r.height / 2 };
     });
   const menu = page.getByRole("menu", { name: "النص المحدّد" });
 
@@ -240,7 +240,7 @@ test("the page card's «انسخ النص مع مرجعه» copies the highlight
   await expect(copy).toHaveClass((await open.getAttribute("class")) ?? "");
   expect(await open.evaluate((b) => b.nextElementSibling?.textContent)).toBe("انسخ النص مع مرجعه");
   // as the db gives it: the joiner drawn after a final haraka is on screen only
-  const quote = (await card.locator("mark").textContent())!.replaceAll("\u034F", "");
+  const quote = (await card.locator("mark").textContent())!.replaceAll("\u200C", "");
   await copy.click();
   await expect.poll(copied).toBe(`${quote}\n— الصحاح تاج اللغة وصحاح العربية، ١/٢٠٨`);
   expect(quote).toContain("سهمٌ صغير");
