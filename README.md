@@ -18,12 +18,12 @@ Free, for Windows, macOS and Linux. Click the file for your system. — مجان
 
 | System — النظام | Download — التحميل |
 |---|---|
-| Windows 10, 11 | [Sibawayh_1.0.2_x64-setup.exe](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.2/Sibawayh_1.0.2_x64-setup.exe) |
-| macOS (Apple Silicon, Intel) | [Sibawayh_1.0.2_universal.dmg](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.2/Sibawayh_1.0.2_universal.dmg) |
-| Ubuntu, Debian | [Sibawayh_1.0.2_amd64.deb](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.2/Sibawayh_1.0.2_amd64.deb) |
-| Fedora, openSUSE | [Sibawayh-1.0.2-1.x86_64.rpm](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.2/Sibawayh-1.0.2-1.x86_64.rpm) |
-| Arch Linux | [sibawayh-bin-1.0.2-1-x86_64.pkg.tar.zst](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.2/sibawayh-bin-1.0.2-1-x86_64.pkg.tar.zst) |
-| Any Linux — أي لينكس | [Sibawayh_1.0.2_amd64.AppImage](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.2/Sibawayh_1.0.2_amd64.AppImage) |
+| Windows 10, 11 | [Sibawayh_1.0.3_x64-setup.exe](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.3/Sibawayh_1.0.3_x64-setup.exe) |
+| macOS (Apple Silicon, Intel) | [Sibawayh_1.0.3_universal.dmg](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.3/Sibawayh_1.0.3_universal.dmg) |
+| Ubuntu, Debian | [Sibawayh_1.0.3_amd64.deb](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.3/Sibawayh_1.0.3_amd64.deb) |
+| Fedora, openSUSE | [Sibawayh-1.0.3-1.x86_64.rpm](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.3/Sibawayh-1.0.3-1.x86_64.rpm) |
+| Arch Linux | [sibawayh-bin-1.0.3-1-x86_64.pkg.tar.zst](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.3/sibawayh-bin-1.0.3-1-x86_64.pkg.tar.zst) |
+| Any Linux — أي لينكس | [Sibawayh_1.0.3_amd64.AppImage](https://github.com/studentofknowledge1/sibawayh-app/releases/download/v1.0.3/Sibawayh_1.0.3_amd64.AppImage) |
 
 Every version, and the checksums (`SHA256SUMS`): [Releases](https://github.com/studentofknowledge1/sibawayh-app/releases).
 
