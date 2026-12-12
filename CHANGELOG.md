@@ -2,6 +2,10 @@
 
 Each version's changes. A release's notes on GitHub are its section here.
 
+## 1.0.4 — 2026-12-12
+
+- **A new icon.** موسوعة سيبويه in gold thuluth on green.
+
 ## 1.0.3 — 2026-12-10
 
 - **Arabic text drawn whole on every computer.** On some Linux desktops (with the DejaVu Sans font, as on many), the last letter of a word ending in a tanwin or another haraka was drawn in a system font, cut from its word: «أصـ لٌ», «استقامة ٍ». Every word is now drawn whole in the font you chose, whatever fonts the computer has.
